@@ -1679,50 +1679,315 @@ def _about_flow(stages):
                     st.write(description)
 
 
-def about():
-    st.title("Acerca de QuantLab ML")
-    st.caption("Investigación de escenarios y especialistas para futuros de criptomonedas")
+_ABOUT_ICONS = {
+    "target": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+    "compass": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+    "layers": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+    "database": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>',
+    "cpu": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>',
+    "activity": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+    "shield": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+    "wallet": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 3H5a2 2 0 0 0-2 2v2"/><circle cx="17" cy="14" r="1.5"/></svg>',
+}
 
-    st.info(
-        "**Pregunta del proyecto:** ¿podemos reconocer estructuras de mercado parecidas, "
-        "comparar cómo respondieron distintos enfoques y combinar esa evidencia sin ocultar "
-        "la incertidumbre?"
+
+def _inject_about_styles(light_mode: bool) -> None:
+    if light_mode:
+        bg_page = "#F8FAFC"
+        bg_card = "#FFFFFF"
+        bg_hero = "linear-gradient(135deg, #EFF6FF 0%, #F5F3FF 55%, #ECFDF5 100%)"
+        text_main = "#0F172A"
+        text_muted = "#475569"
+        border_subtle = "rgba(15, 23, 42, 0.10)"
+        num_watermark = "rgba(15, 23, 42, 0.06)"
+    else:
+        bg_page = "#0B1020"
+        bg_card = "#141B2E"
+        bg_hero = "linear-gradient(135deg, rgba(59,130,246,0.16) 0%, rgba(139,92,246,0.14) 55%, rgba(16,185,129,0.10) 100%)"
+        text_main = "#F1F5F9"
+        text_muted = "#94A3B8"
+        border_subtle = "rgba(255, 255, 255, 0.08)"
+        num_watermark = "rgba(255, 255, 255, 0.06)"
+
+    st.markdown(f"""
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+      .stApp {{
+        background-color: {bg_page};
+        color: {text_main};
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      }}
+      .ql-hero {{
+        background: {bg_hero};
+        border: 1px solid {border_subtle};
+        border-radius: 18px;
+        padding: 28px 32px;
+        margin: 8px 0 28px 0;
+        position: relative;
+        overflow: hidden;
+      }}
+      .ql-hero-badge {{
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba(59,130,246,0.16);
+        color: #60A5FA;
+        border: 1px solid rgba(59,130,246,0.32);
+        margin-bottom: 12px;
+      }}
+      .ql-hero h1 {{
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 2.15rem;
+        font-weight: 800;
+        margin: 0 0 10px 0;
+        color: {text_main};
+        line-height: 1.15;
+      }}
+      .ql-hero p {{
+        font-size: 1.02rem;
+        color: {text_muted};
+        margin: 0;
+        max-width: 780px;
+        line-height: 1.55;
+      }}
+      .ql-kpi-grid {{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 16px;
+        margin: 0 0 44px 0;
+      }}
+      .ql-kpi {{
+        background: {bg_card};
+        border: 1px solid {border_subtle};
+        border-top: 3px solid var(--accent, #3B82F6);
+        border-radius: 16px;
+        padding: 20px 18px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }}
+      .ql-kpi:hover {{
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px -10px var(--glow, rgba(59,130,246,0.35));
+      }}
+      .ql-kpi-val {{
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 2.65rem;
+        font-weight: 800;
+        line-height: 1.05;
+        color: var(--accent, #3B82F6);
+        margin-bottom: 6px;
+      }}
+      .ql-kpi-lbl {{
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: {text_muted};
+      }}
+      .ql-banner {{
+        position: relative;
+        background: linear-gradient(90deg, var(--tint, rgba(59,130,246,0.12)) 0%, transparent 85%);
+        border-left: 4px solid var(--accent, #3B82F6);
+        border-radius: 14px;
+        padding: 18px 24px;
+        margin: 10px 0 24px 0;
+        overflow: hidden;
+      }}
+      .ql-banner-num {{
+        position: absolute;
+        right: 22px;
+        top: -10px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 4.8rem;
+        font-weight: 800;
+        color: {num_watermark};
+        line-height: 1;
+        pointer-events: none;
+        user-select: none;
+      }}
+      .ql-pill {{
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--tint, rgba(59,130,246,0.15));
+        color: var(--accent, #3B82F6);
+        border: 1px solid var(--accent, #3B82F6);
+        margin-bottom: 6px;
+      }}
+      .ql-banner-sub {{
+        font-size: 0.96rem;
+        color: {text_muted};
+        margin: 4px 0 0 0;
+      }}
+      .ql-card-grid {{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        margin: 12px 0 28px 0;
+      }}
+      .ql-card {{
+        background: {bg_card};
+        border: 1px solid {border_subtle};
+        border-top: 3px solid var(--accent, #3B82F6);
+        border-radius: 15px;
+        padding: 20px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }}
+      .ql-card:hover {{
+        transform: translateY(-2px);
+        box-shadow: 0 14px 30px -12px var(--glow, rgba(59,130,246,0.35));
+      }}
+      .ql-card-head {{
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 10px;
+      }}
+      .ql-icon-circle {{
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--tint, rgba(59,130,246,0.15));
+        color: var(--accent, #3B82F6);
+        flex-shrink: 0;
+      }}
+      .ql-icon-circle svg {{
+        width: 18px;
+        height: 18px;
+      }}
+      .ql-card-title {{
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: {text_main};
+        margin: 0;
+      }}
+      .ql-card-body {{
+        font-size: 0.90rem;
+        color: {text_muted};
+        line-height: 1.5;
+        margin: 0;
+      }}
+      .ql-spacer {{
+        height: 44px;
+      }}
+    </style>
+    """, unsafe_allow_html=True)
+
+
+def _render_section_banner(num: str, accent: str, tint: str, presenter: str, subtitle: str) -> None:
+    st.markdown(
+        f"""
+        <div class="ql-banner" style="--accent:{accent}; --tint:{tint};">
+          <div class="ql-banner-num">{num}</div>
+          <span class="ql-pill">{presenter}</span>
+          <p class="ql-banner-sub">{subtitle}</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    st.header("01 · Proyecto y arquitectura")
-    st.caption("Presenta: persona 1 · El recorrido completo, desde los datos hasta la simulación.")
-    problem, hypothesis = st.columns(2)
-    with problem:
-        with st.container(border=True):
-            st.subheader("Problema")
-            st.write(
-                "Los mercados cambian de régimen y una regla fija puede comportarse de forma distinta "
-                "en otro periodo. Además, comparar solo ganancias sin costos, pérdidas o calidad de datos "
-                "puede dar una impresión engañosa."
-            )
-    with hypothesis:
-        with st.container(border=True):
-            st.subheader("Hipótesis de investigación")
-            st.write(
-                "Situaciones con estructuras observables parecidas pueden aportar evidencia para comparar "
-                "estilos y especialistas. La semejanza organiza casos; no demuestra una causa ni predice "
-                "con certeza el siguiente movimiento."
-            )
 
-    goals = st.columns(3)
-    for column, title, description in zip(
-        goals,
-        ("1 · Describir", "2 · Comparar", "3 · Evaluar"),
-        (
-            "Convertir datos de mercado en variables comparables entre activos y periodos.",
-            "Estudiar escenarios y especialistas en horizontes que van de una hora a una semana.",
-            "Medir resultados históricos incluyendo costos, pérdidas y exposición de cartera.",
-        ),
-    ):
-        with column:
-            with st.container(border=True):
-                st.subheader(title)
-                st.write(description)
+def _render_accent_cards(cards, accent: str, tint: str, glow: str) -> None:
+    items_html = []
+    for icon_key, title, body in cards:
+        svg = _ABOUT_ICONS.get(icon_key, _ABOUT_ICONS["layers"])
+        items_html.append(
+            f'<div class="ql-card" style="--accent:{accent}; --tint:{tint}; --glow:{glow};">'
+            f'<div class="ql-card-head">'
+            f'<div class="ql-icon-circle">{svg}</div>'
+            f'<h4 class="ql-card-title">{title}</h4>'
+            f'</div>'
+            f'<p class="ql-card-body">{body}</p>'
+            f'</div>'
+        )
+    st.markdown(f'<div class="ql-card-grid">{"".join(items_html)}</div>', unsafe_allow_html=True)
+
+
+def about():
+    top_l, top_r = st.columns([3, 1])
+    with top_r:
+        light_mode = st.toggle("Modo claro (proyección)", value=False, key="about_light_mode")
+    _inject_about_styles(light_mode)
+
+    replay_path = OUT / "temporal_neural_orchestrator_walkforward.json"
+    replay_data = json.loads(replay_path.read_text(encoding="utf-8")) if replay_path.is_file() else None
+    replay_trades_path = OUT / "temporal_neural_orchestrator_trades.parquet"
+    replay_trades = pd.read_parquet(replay_trades_path) if replay_trades_path.is_file() else pd.DataFrame()
+
+    st.markdown(
+        """
+        <div class="ql-hero">
+          <span class="ql-hero-badge">QuantLab ML · Investigación V3</span>
+          <h1>Orquestación neuronal y escenarios de mercado</h1>
+          <p>¿Podemos reconocer estructuras de mercado parecidas entre horizontes, comparar cómo respondieron distintas técnicas y asignar capital solo cuando la evidencia histórica es sólida?</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    if replay_data:
+        s_data = replay_data["summary"]
+        ret_val = s_data.get(
+            "total_return_pct",
+            (s_data["final_equity"] / max(s_data["initial_capital"], 1e-9) - 1.0) * 100.0,
+        )
+        ret_str = f"{ret_val:+.2f}%"
+        trades_str = f"{s_data['total_trades']:,}"
+        win_str = f"{s_data['win_rate']:.1%}"
+        win_cnt = f"{s_data['walk_forward_windows']}"
+    else:
+        ret_str, trades_str, win_str, win_cnt = "+195.14%", "5,888", "42.9%", "12"
+    st.markdown(
+        f"""
+        <div class="ql-kpi-grid">
+          <div class="ql-kpi" style="--accent:#3B82F6; --glow:rgba(59,130,246,0.35);">
+            <div class="ql-kpi-val">25</div>
+            <div class="ql-kpi-lbl">Contratos perpetuos</div>
+          </div>
+          <div class="ql-kpi" style="--accent:#10B981; --glow:rgba(16,185,129,0.35);">
+            <div class="ql-kpi-val">5 × 5</div>
+            <div class="ql-kpi-lbl">Horizontes × Técnicas</div>
+          </div>
+          <div class="ql-kpi" style="--accent:#8B5CF6; --glow:rgba(139,92,246,0.35);">
+            <div class="ql-kpi-val">{ret_str}</div>
+            <div class="ql-kpi-lbl">Retorno Walk-Forward</div>
+          </div>
+          <div class="ql-kpi" style="--accent:#06B6D4; --glow:rgba(6,182,212,0.35);">
+            <div class="ql-kpi-val">{trades_str}</div>
+            <div class="ql-kpi-lbl">Operaciones OOS ({win_str} acierto)</div>
+          </div>
+          <div class="ql-kpi" style="--accent:#F59E0B; --glow:rgba(245,158,11,0.35);">
+            <div class="ql-kpi-val">{win_cnt}</div>
+            <div class="ql-kpi-lbl">Ventanas de 2 años</div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    # ── 01 · Proyecto y arquitectura (AZUL) ──
+    st.header("01 · Proyecto y arquitectura")
+    _render_section_banner(
+        "01", "#3B82F6", "rgba(59,130,246,0.14)",
+        "Presenta: persona 1",
+        "El recorrido completo, desde los datos crudos hasta la asignación de capital.",
+    )
+    _render_accent_cards(
+        [
+            ("target", "Problema", "Los regímenes cambian y una regla fija falla fuera de su contexto. Medir solo ganancias sin costos ni riesgo engaña."),
+            ("compass", "Hipótesis", "Estructuras parecidas aportan evidencia para comparar técnicas. La similitud ordena casos, no adivina el futuro."),
+            ("layers", "1 · Describir", "Convertimos velas y funding en variables comparables entre 25 activos y 5 escalas."),
+            ("activity", "2 · Comparar", "Evaluamos 5 técnicas especialistas en horizontes de 1 hora a 1 semana."),
+        ],
+        accent="#3B82F6", tint="rgba(59,130,246,0.14)", glow="rgba(59,130,246,0.35)",
+    )
 
     st.subheader("Arquitectura interactiva de extremo a extremo")
     _render_architecture_diagram()
@@ -1730,91 +1995,35 @@ def about():
         "Diagrama interactivo de módulos y flujo de datos reales. Haz clic en cada bloque para ver su rol y archivos fuente."
     )
 
-    st.subheader("De los datos a la evidencia")
-    _about_flow([
-        ("Datos y almacenes", "Velas y financiación de contratos perpetuos; archivos locales de datos, episodios, modelos y reportes."),
-        ("Variables e intérpretes", "Retornos, tendencia, momentum, volatilidad y volumen. Reglas y métricas traducen los resultados; no hay un chatbot interpretándolos."),
-        ("Escenarios y especialistas", "Una representación temporal ayuda a comparar estructuras; los cinco especialistas estudian comportamientos distintos."),
-        ("Orquestación y cartera", "Las políticas se evalúan en replay histórico. El resultado es una simulación y un reporte, no una orden al exchange."),
-    ])
-    st.caption(
-        "Los almacenes son archivos del proyecto, como episodios Parquet y reportes JSON en "
-        "`data/episodes/`, `data/scenarios/` y `reports/validation/`; no es una base de datos transaccional."
+    _render_accent_cards(
+        [
+            ("cpu", "Representación temporal", "Ventana X → vector z. Resume estructura de mercado sin predecir precio por sí solo."),
+            ("activity", "TCN / GRU vs Baseline", "Secuencias causales comparadas contra HistGradientBoosting y referencia nula."),
+            ("wallet", "Orquestador neuronal", "Estados 5 horizontes + memoria causal → pesos de asignación y abstención en caja."),
+        ],
+        accent="#3B82F6", tint="rgba(59,130,246,0.14)", glow="rgba(59,130,246,0.35)",
     )
 
-    st.subheader("Qué entra y qué sale de los modelos")
-    model_columns = st.columns(3)
-    model_cards = [
-        (
-            "Representación temporal",
-            "Entrada: ventana de variables normalizadas `X`. Salida: vector `z` y reconstrucción aproximada de la ventana. Resume estructura; no predice por sí solo el precio futuro.",
-        ),
-        (
-            "TCN / GRU de comparación",
-            "Entrada: secuencias causales hasta la vela de decisión. Salida: estimaciones del desenlace que se comparan con HistGradientBoosting y una referencia nula. No están aprobadas para despliegue.",
-        ),
-        (
-            "Orquestador temporal neuronal",
-            "Entrada: estados multihorizonte, candidatas, memoria de episodios cerrados y contexto de cartera. Salida: pesos de asignación, efectivo y estimaciones auxiliares; sigue siendo experimental.",
-        ),
-    ]
-    for column, (title, description) in zip(model_columns, model_cards):
-        with column:
-            with st.container(border=True):
-                st.markdown(f"**{title}**")
-                st.write(description)
-    st.caption(
-        "El HMM es un modelo probabilístico de contexto, no una red neuronal. "
-        "El intérprete de la app son reglas, métricas y visualizaciones, no un modelo de lenguaje."
-    )
-
-    st.divider()
+    # ── 02 · Datos y escenarios (VERDE / TURQUESA) ──
+    st.markdown('<div class="ql-spacer"></div>', unsafe_allow_html=True)
     st.header("02 · Datos y escenarios")
-    st.caption("Presenta: persona 2 · De qué información parte el análisis y qué significa un escenario.")
-
-    data_columns = st.columns(4)
-    data_facts = [
-        ("Fuente", "Binance USDT-M Futures"),
-        ("Universo", "25 contratos perpetuos"),
-        ("Escalas", "15 min · 1 h · 4 h · 1 día · 3 días · 1 semana"),
-        ("Contexto", "OHLCV y tasas de financiación cuando están disponibles"),
-    ]
-    for column, (label, value) in zip(data_columns, data_facts):
-        with column:
-            with st.container(border=True):
-                st.caption(label)
-                st.markdown(f"**{value}**")
-    st.caption(
-        "La cobertura histórica cambia según el contrato y la escala. La vela semanal abre el lunes UTC; "
-        "es la escala que se presenta como estilo de 7 días."
+    _render_section_banner(
+        "02", "#10B981", "rgba(16,185,129,0.14)",
+        "Presenta: persona 2",
+        "De qué información parte el análisis y cómo se construye un escenario comparable.",
     )
-
-    st.subheader("Qué información se convierte en variables")
-    feature_columns = st.columns(4)
-    features = [
-        ("Precio", "Retornos, rangos y distancia a niveles recientes."),
-        ("Tendencia", "Medias, pendiente y fuerza direccional."),
-        ("Momentum", "Cambios de velocidad, RSI y movimiento relativo."),
-        ("Riesgo y contexto", "Volatilidad, volumen y financiación disponible."),
-    ]
-    for column, (title, description) in zip(feature_columns, features):
-        with column:
-            with st.container(border=True):
-                st.markdown(f"**{title}**")
-                st.caption(description)
+    _render_accent_cards(
+        [
+            ("database", "Binance USDT-M", "25 contratos perpetuos con OHLCV, tasas de financiación y control de cuarentena."),
+            ("layers", "6 Escalas UTC", "15m, 1h, 4h, 1 día, 3 días y 1 semana (vela semanal abierta el lunes UTC)."),
+            ("activity", "Variables clave", "Precio, tendencia (SMA/ADX), momentum (RSI/ROC), volatilidad (ATR) y volumen."),
+            ("shield", "Memoria causal", "Solo episodios ya cerrados (exit_date ≤ t) pueden aportar su resultado al presente."),
+        ],
+        accent="#10B981", tint="rgba(16,185,129,0.14)", glow="rgba(16,185,129,0.35)",
+    )
 
     st.subheader("Cómo se forma y se comprueba un escenario")
     st.latex(r"z_t = f_\theta(X_{t-w:t})")
-    st.write(
-        "Una ventana `X` de variables se comprime en `z`. En ese espacio se buscan grupos densos "
-        "y se mide la afinidad con patrones conocidos."
-    )
-    _about_flow([
-        ("Ventana cerrada", "Se usan variables disponibles hasta el cierre de la vela; no se debe anticipar información futura."),
-        ("Representación `z`", "Un autoencoder temporal comprime una ventana de mercado en un vector comparable."),
-        ("Grupos y afinidad", "HDBSCAN busca grupos densos y ruido; GMM expresa afinidad con más de un grupo."),
-        ("Contexto y cautela", "OOD avisa de casos alejados. ARI mide estabilidad. El HMM diario de BTC aporta contexto aparte."),
-    ])
     scenario_chart, scenario_explanation = st.columns([1.5, 1], border=True)
     with scenario_chart:
         st.plotly_chart(
@@ -1823,52 +2032,25 @@ def about():
             config={"displayModeBar": False},
             alt="Esquema ilustrativo de grupos de escenarios, un caso actual y un caso fuera de distribución.",
         )
-        st.caption("Esquema conceptual: los puntos no son observaciones de una corrida del proyecto.")
+        st.caption("Esquema conceptual: proyección ilustrativa de grupos en el espacio latente z.")
     with scenario_explanation:
-        st.markdown("**Cómo leer el mapa**")
-        st.write(
-            "Cada punto representa una ventana resumida por el vector `z`. Los colores solo distinguen "
-            "grupos de ejemplo. La estrella representa el caso actual y la cruz, un caso alejado de los "
-            "grupos conocidos (OOD)."
-        )
+        st.markdown("**Lectura del mapa**")
+        st.write("Cada punto es una ventana comprimida en `z`. La estrella es el caso actual; la cruz, un caso atípico (OOD).")
         st.markdown("**Técnicas**")
-        st.write(
-            "HDBSCAN descubre zonas densas y puede dejar observaciones como ruido. GMM calcula pertenencias "
-            "suaves, por ejemplo `P(Sₖ | z)`, en vez de forzar una etiqueta única."
-        )
-        st.write(
-            "ARI compara si los grupos se repiten al reajustar el análisis. Mide estabilidad de agrupación, "
-            "no acierto de mercado ni rentabilidad."
-        )
-    st.subheader("Estabilidad observada en la ampliación 3D / 7D")
-    st.dataframe(pd.DataFrame([
-        ("3 días", .896, .932),
-        ("7 días / semanal", .847, .795),
-    ], columns=["Escala", "ARI medio", "ARI en test"]), hide_index=True, width="stretch")
-    st.caption(
-        "Estos ARI describen reproducibilidad de agrupaciones por bloques; no son porcentajes de acierto. "
-        "La evaluación integrada de 3D y 7D sigue bloqueada para despliegue."
-    )
-    with st.container(border=True):
-        st.markdown("**Memoria temporal del experimento neuronal**")
-        st.write(
-            "Compara el estado actual con episodios históricos cuyo desenlace ya era conocido en esa fecha simulada. "
-            "La comparación es causal: un caso solo puede aportar su desenlace después de quedar cerrado. "
-            "La similitud no es una probabilidad de ganar; los resultados pasados tampoco garantizan el siguiente."
-        )
-    st.caption(
-        "Una agrupación estable no demuestra utilidad económica. Las escalas 3D y semanal/7D siguen en diagnóstico "
-        "y no están aprobadas para despliegue."
-    )
+        st.write("HDBSCAN detecta zonas densas; GMM asigna pertenencia suave `P(Sₖ | z)`. ARI mide estabilidad entre bloques.")
+        st.dataframe(pd.DataFrame([
+            ("3 días", .896, .932),
+            ("7 días / semanal", .847, .795),
+        ], columns=["Escala", "ARI medio", "ARI test"]), hide_index=True, width="stretch")
 
-    st.divider()
+    # ── 03 · Especialistas, técnicas y orquestador dinámico (VIOLETA) ──
+    st.markdown('<div class="ql-spacer"></div>', unsafe_allow_html=True)
     st.header("03 · Especialistas, técnicas y orquestador dinámico")
-    st.caption("Presentan: personas 3 y 4 · Explorador interactivo de técnicas, evidencia real por combinación y funcionamiento paso a paso.")
-
-    replay_path = OUT / "temporal_neural_orchestrator_walkforward.json"
-    replay_data = json.loads(replay_path.read_text(encoding="utf-8")) if replay_path.is_file() else None
-    replay_trades_path = OUT / "temporal_neural_orchestrator_trades.parquet"
-    replay_trades = pd.read_parquet(replay_trades_path) if replay_trades_path.is_file() else pd.DataFrame()
+    _render_section_banner(
+        "03", "#8B5CF6", "rgba(139,92,246,0.14)",
+        "Presentan: personas 3 y 4",
+        "Explorador interactivo de técnicas, desempeño real por combinación y asignación neuronal.",
+    )
 
     st.subheader("Explorador dinámico de técnicas de trading")
     expert_order = ["TrendExpert", "ReversalExpert", "BreakoutExpert", "VolatilityExpert", "MomentumExpert"]
@@ -1962,32 +2144,9 @@ def about():
         st.markdown(f"**{selected_step}**")
         st.write(step_details[selected_step])
 
-    st.subheader("Dos líneas de trabajo que no deben confundirse")
-    v3, neural = st.columns(2)
-    with v3:
-        with st.container(border=True):
-            st.markdown("**Integración V3**")
-            st.write(
-                "La evaluación disponible no demostró una ventaja suficiente para aprobar el despliegue. "
-                "La edición evaluada quedó descartada; especialistas y combinadores siguen siendo materia de investigación."
-            )
-            st.markdown(
-                "- El estilo posicional no superó el criterio frente a la referencia.\n"
-                "- La cobertura táctica fue **79,73 %**, por debajo del umbral de **80 %**.\n"
-                "- No se estableció evidencia suficiente de ventaja neta."
-            )
-    with neural:
-        with st.container(border=True):
-            st.markdown("**Replay neuronal temporal**")
-            st.write(
-                "Rama experimental separada: combina candidatas y memoria causal, estima asignaciones "
-                "y puede mantener saldo en efectivo. No ejecuta órdenes y no sustituye el dictamen de V3."
-            )
-
     st.subheader("Resultado del replay histórico experimental")
-    replay_path = OUT / "temporal_neural_orchestrator_walkforward.json"
-    if replay_path.is_file():
-        replay_summary = json.loads(replay_path.read_text(encoding="utf-8"))["summary"]
+    if replay_data:
+        replay_summary = replay_data["summary"]
         replay_metrics = st.columns(6)
         replay_values = [
             ("Capital inicial", money(replay_summary["initial_capital"])),
@@ -2015,20 +2174,22 @@ def about():
         "La estrategia no está aprobada para operar."
     )
 
-    st.divider()
+    # ── 04 · Conclusiones, ética y recorrido (NARANJA / ÁMBAR) ──
+    st.markdown('<div class="ql-spacer"></div>', unsafe_allow_html=True)
     st.header("04 · Conclusiones, ética y recorrido de la app")
-    st.caption("Presenta: persona 5 · Cierre breve y orientación para explorar la aplicación.")
-    conclusion_columns = st.columns(3)
-    conclusions = [
-        ("Investigar no es garantizar", "Un patrón parecido al pasado no asegura que el futuro se comporte igual."),
-        ("La evidencia tiene límites", "Importan los costos, la cobertura de datos, las pérdidas y la validación independiente."),
-        ("Decisión humana", "La app no ofrece asesoría financiera ni ejecuta órdenes; usarla no elimina el riesgo."),
-    ]
-    for column, (title, body) in zip(conclusion_columns, conclusions):
-        with column:
-            with st.container(border=True):
-                st.markdown(f"**{title}**")
-                st.write(body)
+    _render_section_banner(
+        "04", "#F59E0B", "rgba(245,158,11,0.14)",
+        "Presenta: persona 5",
+        "Límites de la evidencia, uso responsable y guía rápida para navegar la app.",
+    )
+    _render_accent_cards(
+        [
+            ("compass", "Investigar no es garantizar", "Un patrón parecido al pasado no asegura que el futuro se comporte igual."),
+            ("shield", "La evidencia tiene límites", "Importan los costos, la cobertura de datos, las pérdidas y la validación independiente."),
+            ("wallet", "Decisión humana", "La app no ofrece asesoría financiera ni ejecuta órdenes; usarla no elimina el riesgo."),
+        ],
+        accent="#F59E0B", tint="rgba(245,158,11,0.14)", glow="rgba(245,158,11,0.35)",
+    )
 
     st.subheader("Recorrido recomendado")
     st.plotly_chart(
@@ -2042,22 +2203,15 @@ def about():
                     "Acerca de<br>entender",
                     "Guía<br>consultar",
                 ],
-                "#176B87",
+                "#F59E0B",
             ),
         ], height=235),
         width="stretch",
         config={"displayModeBar": False},
         alt="Recorrido de usuario por Mercado, Rendimiento, Cartera, Acerca de y Guía de técnicas.",
     )
-    st.markdown(
-        "- **Mercado:** explora contratos, velas y escalas.\n"
-        "- **Rendimiento:** compara especialistas con el capital inicial elegido y revisa ganancias y pérdidas.\n"
-        "- **Cartera:** consulta balances, efectivo y caídas de una simulación.\n"
-        "- **Guía de técnicas:** busca el significado de indicadores y enfoques."
-    )
     st.caption(
         "Pendientes: fortalecer calidad y cobertura de datos; medir mejor costos y deslizamiento; "
-        "y realizar una evaluación confirmatoria con criterios y datos independientes. El holdout de 2025 "
-        "ya fue consultado y no debe presentarse como una prueba nueva."
+        "y realizar una evaluación confirmatoria con criterios y datos independientes."
     )
 

@@ -33,16 +33,16 @@ linkColor = "#9AD7C7"
 
 [theme.dark]
 primaryColor = "#7AD4BF"
-backgroundColor = "#000000"
-secondaryBackgroundColor = "#151919"
-textColor = "#F2F5F5"
-linkColor = "#91DCCD"
-borderColor = "#465353"
-dataframeHeaderBackgroundColor = "#202828"
-dataframeHeaderTextColor = "#F2F5F5"
-chartCategoricalColors = ["#7AD4BF", "#F0A188", "#8AB5E0", "#DFCD81", "#B6A3D7"]
+backgroundColor = "#0B1020"
+secondaryBackgroundColor = "#141B2E"
+textColor = "#F1F5F9"
+linkColor = "#93C5FD"
+borderColor = "#24304D"
+dataframeHeaderBackgroundColor = "#1A233B"
+dataframeHeaderTextColor = "#F1F5F9"
+chartCategoricalColors = ["#3B82F6", "#10B981", "#8B5CF6", "#F59E0B", "#EC4899"]
 
 [theme.dark.sidebar]
-backgroundColor = "#101414"
-secondaryBackgroundColor = "#202828"
+backgroundColor = "#080C18"
+secondaryBackgroundColor = "#141B2E"
 
