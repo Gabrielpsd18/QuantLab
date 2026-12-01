@@ -1752,40 +1752,57 @@ def _inject_about_styles(light_mode: bool) -> None:
       .stApp [data-testid="stMetricValue"] {{
         color: {text_main} !important;
       }}
-      .stApp [data-testid="stVerticalBlockBorderWrapper"] {{
+      .stApp [data-testid="stVerticalBlockBorderWrapper"],
+      .stApp [data-testid="stVerticalBlockBorderWrapper"] > div {{
         background-color: {bg_card};
         border-color: {border_subtle} !important;
         border-radius: 14px !important;
       }}
+      .stApp [data-testid="stRadio"] label,
+      .stApp [data-testid="stRadio"] span,
+      .stApp [data-testid="stRadio"] p {{
+        color: {text_main} !important;
+      }}
       .stApp code {{
-        background-color: {'rgba(15,23,42,0.07)' if light_mode else 'rgba(148,163,184,0.16)'};
-        color: {text_main};
+        background-color: {'rgba(15,23,42,0.08)' if light_mode else 'rgba(148,163,184,0.16)'};
+        color: {text_main} !important;
         padding: 2px 6px;
         border-radius: 6px;
       }}
+      .stApp [data-testid="stSegmentedControl"] button,
+      .stApp button[kind="segmented_control"],
       .stApp [data-baseweb="button-group"] button {{
         background-color: {bg_card} !important;
         color: {text_main} !important;
-        border-color: {border_subtle} !important;
+        border: 1px solid {border_subtle} !important;
       }}
+      .stApp [data-testid="stSegmentedControl"] button p,
+      .stApp [data-testid="stSegmentedControl"] button span,
+      .stApp button[kind="segmented_control"] p,
+      .stApp button[kind="segmented_control"] span,
+      .stApp [data-baseweb="button-group"] button p,
+      .stApp [data-baseweb="button-group"] button span {{
+        color: {text_main} !important;
+      }}
+      .stApp [data-testid="stSegmentedControl"] button[aria-checked="true"],
+      .stApp [data-testid="stSegmentedControl"] button[aria-pressed="true"],
+      .stApp button[kind="segmented_control"][aria-checked="true"],
+      .stApp button[kind="segmented_control"][aria-pressed="true"],
       .stApp [data-baseweb="button-group"] button[aria-checked="true"],
       .stApp [data-baseweb="button-group"] button[aria-pressed="true"] {{
         background-color: {'#6D28D9' if light_mode else '#7C3AED'} !important;
         color: #FFFFFF !important;
         border-color: {'#6D28D9' if light_mode else '#A78BFA'} !important;
       }}
+      .stApp [data-testid="stSegmentedControl"] button[aria-checked="true"] p,
+      .stApp [data-testid="stSegmentedControl"] button[aria-checked="true"] span,
+      .stApp [data-testid="stSegmentedControl"] button[aria-pressed="true"] p,
+      .stApp [data-testid="stSegmentedControl"] button[aria-pressed="true"] span,
+      .stApp button[kind="segmented_control"][aria-checked="true"] p,
+      .stApp button[kind="segmented_control"][aria-pressed="true"] p,
       .stApp [data-baseweb="button-group"] button[aria-checked="true"] p,
       .stApp [data-baseweb="button-group"] button[aria-pressed="true"] p {{
         color: #FFFFFF !important;
-      }}
-      .ql-hero {{
-        background: {bg_hero};
-        border: 1px solid {border_subtle};
-        border-radius: 18px;
-        padding: 28px 32px;
-        margin: 8px 0 28px 0;
-        position: relative;
-        overflow: hidden;
       }}
       .ql-hero-badge {{
         display: inline-block;
@@ -1795,10 +1812,19 @@ def _inject_about_styles(light_mode: bool) -> None:
         text-transform: uppercase;
         padding: 4px 12px;
         border-radius: 999px;
-        background: rgba(59,130,246,0.16);
-        color: #60A5FA;
-        border: 1px solid rgba(59,130,246,0.32);
+        background: {'rgba(37,99,235,0.12)' if light_mode else 'rgba(59,130,246,0.16)'};
+        color: {'#1D4ED8' if light_mode else '#60A5FA'};
+        border: 1px solid {'rgba(37,99,235,0.28)' if light_mode else 'rgba(59,130,246,0.32)'};
         margin-bottom: 12px;
+      }}
+      .ql-hero {{
+        background: {bg_hero};
+        border: 1px solid {border_subtle};
+        border-radius: 18px;
+        padding: 28px 32px;
+        margin: 8px 0 28px 0;
+        position: relative;
+        overflow: hidden;
       }}
       .ql-hero h1 {{
         font-family: 'Plus Jakarta Sans', sans-serif;
@@ -1974,7 +2000,7 @@ def _render_accent_cards(cards, accent: str, tint: str, glow: str) -> None:
 def about():
     top_l, top_r = st.columns([3, 1])
     with top_r:
-        light_mode = st.toggle("Modo claro (proyección)", value=False, key="about_light_mode")
+        light_mode = st.toggle("Modo claro (proyección)", value=True, key="about_light_mode")
     _inject_about_styles(light_mode)
 
     replay_path = OUT / "temporal_neural_orchestrator_walkforward.json"
@@ -2155,6 +2181,7 @@ def about():
         st.plotly_chart(
             _real_style_technique_heatmap(replay_trades, metric_mode, light_mode=light_mode),
             width="stretch",
+            theme=None,
             config={"displayModeBar": False},
             alt="Mapa de calor real de rendimiento por estilo y técnica en el replay walk-forward 2024–2026.",
         )
