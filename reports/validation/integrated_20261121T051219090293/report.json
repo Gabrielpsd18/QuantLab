@@ -1,0 +1,379 @@
+{
+  "confirmation": {
+    "benchmark": {
+      "architecture_comparison": {
+        "styles": [
+          "tactical",
+          "swing_short",
+          "swing_positional"
+        ],
+        "count": 15,
+        "blocked": [
+          "tactical/TrendExpert",
+          "tactical/ReversalExpert",
+          "tactical/VolatilityExpert",
+          "swing_short/TrendExpert",
+          "swing_short/ReversalExpert",
+          "swing_positional/TrendExpert",
+          "swing_positional/ReversalExpert",
+          "swing_positional/BreakoutExpert"
+        ]
+      },
+      "sequence_recheck": {
+        "styles": [],
+        "count": 0,
+        "blocked": []
+      }
+    },
+    "quarantined": 225,
+    "quarantine_accounted": true,
+    "reserved_assets": [
+      "AVAXUSDT",
+      "BTCUSDT",
+      "ETCUSDT",
+      "NEARUSDT",
+      "NEOUSDT"
+    ],
+    "hours": 8761,
+    "control_trades": 117,
+    "control_missing_funding": 0,
+    "deflated_p_value": 1.0,
+    "holdout_previously_inspected": true,
+    "independent_replication_required": true,
+    "verdict": "bloqueado",
+    "reasons": [
+      "Benchmark secuencial con pliegues o combinaciones pendientes.",
+      "El nivel 0 no supera la referencia incondicional en todos los bloques requeridos.",
+      "Cobertura P10–P90 inferior al 80 % en al menos un estilo.",
+      "Ventaja neta sin confirmación estadística."
+    ]
+  },
+  "styles": [
+    {
+      "style": "tactical",
+      "ari": 0.8129251978100417,
+      "level": 0,
+      "holdout": 6996,
+      "coverage": 0.7973127501429388,
+      "brier": 0.19520782442576143,
+      "expert_count": 5,
+      "scenario_check": {
+        "candidate": "impulso_rsi_roc",
+        "candidates": {
+          "multivariable": {
+            "development_ari": 0.8442734447787137,
+            "min_share": 0.004628471353515137
+          },
+          "impulso_rsi_roc": {
+            "development_ari": 0.8129786730770133,
+            "min_share": 0.13047285464098074
+          }
+        },
+        "validation_ari": [
+          0.9502457888643879,
+          0.9789568412470764,
+          0.8216353475390862,
+          0.4355628991578974,
+          0.87822511224176
+        ],
+        "validation_min_share": 0.11774244167799978,
+        "stable": true
+      },
+      "base_name": "uniforme",
+      "level0_brier": {
+        "uniforme": 0.1941716356722067,
+        "hedge": 0.19417862458904686,
+        "fixed_share": 0.19417184431591664
+      },
+      "baseline_pass": true,
+      "gate_trained": false,
+      "regime": "HMM diario de activos no reservados",
+      "holdout_assets": [
+        "AVAXUSDT",
+        "BTCUSDT",
+        "ETCUSDT",
+        "NEARUSDT",
+        "NEOUSDT"
+      ],
+      "calibration_rows": 6836,
+      "calibration_bounds": [
+        -0.8335942992149382,
+        1.197324926244777
+      ]
+    },
+    {
+      "style": "swing_short",
+      "ari": 0.791666930570347,
+      "level": 0,
+      "holdout": 1511,
+      "coverage": 0.8180013236267373,
+      "brier": 0.23114229636465664,
+      "expert_count": 5,
+      "scenario_check": {
+        "candidate": "impulso_rsi_roc",
+        "candidates": {
+          "multivariable": {
+            "development_ari": 0.4181116972225255,
+            "min_share": 0.08126550868486353
+          },
+          "impulso_rsi_roc": {
+            "development_ari": 0.7789756713129277,
+            "min_share": 0.15384615384615385
+          }
+        },
+        "validation_ari": [
+          0.925309514643023,
+          0.8795519102374002,
+          0.8022223313187139,
+          0.42679578161868,
+          0.924455115033918
+        ],
+        "validation_min_share": 0.11539371009694964,
+        "stable": true
+      },
+      "base_name": "fixed_share",
+      "level0_brier": {
+        "uniforme": 0.233113337382951,
+        "hedge": 0.23313774826929692,
+        "fixed_share": 0.23311194323359183
+      },
+      "baseline_pass": true,
+      "gate_trained": false,
+      "regime": "HMM diario de activos no reservados",
+      "holdout_assets": [
+        "AVAXUSDT",
+        "BTCUSDT",
+        "ETCUSDT",
+        "NEARUSDT",
+        "NEOUSDT"
+      ],
+      "calibration_rows": 1700,
+      "calibration_bounds": [
+        -0.8219404532242371,
+        1.025342178346296
+      ]
+    },
+    {
+      "style": "swing_positional",
+      "ari": 0.9659537259739382,
+      "level": 0,
+      "holdout": 185,
+      "coverage": 0.9027027027027027,
+      "brier": 0.2692255920320334,
+      "expert_count": 5,
+      "scenario_check": {
+        "candidate": "impulso_rsi_roc",
+        "candidates": {
+          "multivariable": {
+            "development_ari": 0.6062449730947382,
+            "min_share": 0.04700854700854701
+          },
+          "impulso_rsi_roc": {
+            "development_ari": 0.9437605740946673,
+            "min_share": 0.05128205128205128
+          }
+        },
+        "validation_ari": [
+          0.9862904863910342,
+          0.9841390964793385,
+          0.9131749547132595,
+          1.0,
+          0.9461640922860594
+        ],
+        "validation_min_share": 0.05765765765765766,
+        "stable": true
+      },
+      "base_name": "hedge",
+      "level0_brier": {
+        "uniforme": 0.25752537343505416,
+        "hedge": 0.2572688352517756,
+        "fixed_share": 0.25745671161222106
+      },
+      "baseline_pass": false,
+      "gate_trained": false,
+      "regime": "HMM diario de activos no reservados",
+      "holdout_assets": [
+        "AVAXUSDT",
+        "BTCUSDT",
+        "ETCUSDT",
+        "NEARUSDT",
+        "NEOUSDT"
+      ],
+      "calibration_rows": 271,
+      "calibration_bounds": [
+        -1.2845628002429483,
+        1.3984660814751881
+      ]
+    }
+  ],
+  "experts": [
+    {
+      "style": "tactical",
+      "expert": "BreakoutExpert",
+      "train": 28125,
+      "validation": 9040,
+      "assets": 20,
+      "unseen_rows": 9040,
+      "unseen_brier": 0.17802550990189087,
+      "sufficient": true
+    },
+    {
+      "style": "tactical",
+      "expert": "MomentumExpert",
+      "train": 38303,
+      "validation": 10887,
+      "assets": 20,
+      "unseen_rows": 10887,
+      "unseen_brier": 0.18315578473334326,
+      "sufficient": true
+    },
+    {
+      "style": "tactical",
+      "expert": "ReversalExpert",
+      "train": 24976,
+      "validation": 6900,
+      "assets": 20,
+      "unseen_rows": 6900,
+      "unseen_brier": 0.21172649717113795,
+      "sufficient": true
+    },
+    {
+      "style": "tactical",
+      "expert": "TrendExpert",
+      "train": 19373,
+      "validation": 5149,
+      "assets": 20,
+      "unseen_rows": 5149,
+      "unseen_brier": 0.2026924445604787,
+      "sufficient": true
+    },
+    {
+      "style": "tactical",
+      "expert": "VolatilityExpert",
+      "train": 23686,
+      "validation": 4443,
+      "assets": 20,
+      "unseen_rows": 4443,
+      "unseen_brier": 0.2074528686917137,
+      "sufficient": true
+    },
+    {
+      "style": "swing_short",
+      "expert": "BreakoutExpert",
+      "train": 5698,
+      "validation": 1631,
+      "assets": 20,
+      "unseen_rows": 1631,
+      "unseen_brier": 0.22755804401960233,
+      "sufficient": true
+    },
+    {
+      "style": "swing_short",
+      "expert": "MomentumExpert",
+      "train": 9623,
+      "validation": 2286,
+      "assets": 20,
+      "unseen_rows": 2286,
+      "unseen_brier": 0.2242028090949557,
+      "sufficient": true
+    },
+    {
+      "style": "swing_short",
+      "expert": "ReversalExpert",
+      "train": 7061,
+      "validation": 1651,
+      "assets": 20,
+      "unseen_rows": 1651,
+      "unseen_brier": 0.24516719022266137,
+      "sufficient": true
+    },
+    {
+      "style": "swing_short",
+      "expert": "TrendExpert",
+      "train": 5967,
+      "validation": 1310,
+      "assets": 20,
+      "unseen_rows": 1310,
+      "unseen_brier": 0.2379514905677535,
+      "sufficient": true
+    },
+    {
+      "style": "swing_short",
+      "expert": "VolatilityExpert",
+      "train": 9313,
+      "validation": 1980,
+      "assets": 20,
+      "unseen_rows": 1980,
+      "unseen_brier": 0.2295492157406378,
+      "sufficient": true
+    },
+    {
+      "style": "swing_positional",
+      "expert": "BreakoutExpert",
+      "train": 674,
+      "validation": 172,
+      "assets": 19,
+      "unseen_rows": 172,
+      "unseen_brier": 0.2770518303437092,
+      "sufficient": true
+    },
+    {
+      "style": "swing_positional",
+      "expert": "MomentumExpert",
+      "train": 1130,
+      "validation": 285,
+      "assets": 19,
+      "unseen_rows": 285,
+      "unseen_brier": 0.24589061004027657,
+      "sufficient": true
+    },
+    {
+      "style": "swing_positional",
+      "expert": "ReversalExpert",
+      "train": 1080,
+      "validation": 255,
+      "assets": 19,
+      "unseen_rows": 255,
+      "unseen_brier": 0.26844846829130065,
+      "sufficient": true
+    },
+    {
+      "style": "swing_positional",
+      "expert": "TrendExpert",
+      "train": 700,
+      "validation": 140,
+      "assets": 19,
+      "unseen_rows": 140,
+      "unseen_brier": 0.2527959724062112,
+      "sufficient": true
+    },
+    {
+      "style": "swing_positional",
+      "expert": "VolatilityExpert",
+      "train": 806,
+      "validation": 258,
+      "assets": 19,
+      "unseen_rows": 258,
+      "unseen_brier": 0.2633052713782818,
+      "sufficient": true
+    }
+  ],
+  "reasons": [
+    "Benchmark secuencial con pliegues o combinaciones pendientes.",
+    "El nivel 0 no supera la referencia incondicional en todos los bloques requeridos.",
+    "Cobertura P10–P90 inferior al 80 % en al menos un estilo.",
+    "Ventaja neta sin confirmación estadística."
+  ],
+  "metrics": {
+    "cagr_pct": -30.1,
+    "max_drawdown_pct": 33.73,
+    "profit_factor": 0.312,
+    "sortino_ratio": -0.665,
+    "win_rate_pct": 9.02,
+    "mean_pnl_usd": -8.24,
+    "final_capital_usd": 6982.71
+  },
+  "dsr": 0.0,
+  "missing_funding": 0,
+  "trades": 98
+}

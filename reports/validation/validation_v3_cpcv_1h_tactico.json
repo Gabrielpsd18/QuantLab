@@ -1,0 +1,723 @@
+{
+  "timeframe": "1h",
+  "style": "tactico",
+  "validation_mode": "cpcv",
+  "initial_capital_usd": 10000.0,
+  "risk_per_trade_pct": 0.01,
+  "n_trials": 5,
+  "max_rows_requested": 0,
+  "rows": 36000,
+  "symbols": 24,
+  "funding_symbols_loaded": [
+    "AAVEUSDT",
+    "ADAUSDT",
+    "ALGOUSDT",
+    "ATOMUSDT",
+    "AVAXUSDT",
+    "BCHUSDT",
+    "BNBUSDT",
+    "BTCUSDT",
+    "DOGEUSDT",
+    "DOTUSDT",
+    "ETCUSDT",
+    "ETHUSDT",
+    "FILUSDT",
+    "LINKUSDT",
+    "LTCUSDT",
+    "NEARUSDT",
+    "NEOUSDT",
+    "POLUSDT",
+    "SOLUSDT",
+    "TRXUSDT",
+    "UNIUSDT",
+    "VETUSDT",
+    "XLMUSDT",
+    "XRPUSDT"
+  ],
+  "n_blocks": 6,
+  "k_test_blocks": 2,
+  "expected_splits": 15,
+  "completed_splits": 15,
+  "purge_hours": 24,
+  "embargo_hours": 2,
+  "aggregate_metrics": {
+    "completed_splits": 15.0,
+    "splits_with_trades": 15.0,
+    "profitable_split_fraction": 0.0,
+    "mean_annualized_sharpe": -5.600186666666667,
+    "median_annualized_sharpe": -5.5281,
+    "mean_deflated_sharpe_ratio": 3.3333333333333335e-05,
+    "median_deflated_sharpe_ratio": 0.0,
+    "mean_mean_realized_R": -0.09128,
+    "median_mean_realized_R": -0.0976,
+    "mean_max_drawdown_pct": 0.9053333333333332,
+    "median_max_drawdown_pct": 0.74,
+    "mean_p10_p90_coverage_pct": 36.59133333333333
+  },
+  "folds": [
+    {
+      "split_id": 0,
+      "test_blocks": [
+        0,
+        1
+      ],
+      "train_rows": 23376,
+      "test_rows": 12000,
+      "purged_rows": 576,
+      "embargoed_rows": 48,
+      "test_start": "2026-09-18T10:00:00+00:00",
+      "test_end": "2026-10-09T05:00:00+00:00",
+      "trades_executed": 12,
+      "total_net_pnl_usd": -149.41,
+      "final_capital_usd": 9850.59,
+      "effective_sample_info": {
+        "total_episodes": 12,
+        "effective_independent_episodes": 12.0,
+        "mean_uniqueness": 1.0,
+        "time_blocks": 2,
+        "conclusive_status": "NO_CONCLUYENTE (n_efectivo < 30 o bloques < 6)"
+      },
+      "calibration_metrics": {
+        "expected_calibration_error_ece": 0.6833,
+        "p10_p90_coverage_pct": 8.33
+      },
+      "trading_metrics": {
+        "cagr_pct": -29.07,
+        "max_drawdown_pct": 0.56,
+        "profit_factor": 0.307,
+        "sortino_ratio": -4.908,
+        "win_rate_pct": 16.67,
+        "mean_pnl_usd": -12.45,
+        "final_capital_usd": 9850.59,
+        "annualized_sharpe": -6.9935,
+        "deflated_sharpe_ratio": 0.0,
+        "probabilistic_sharpe_zero": 0.0278,
+        "deflated_p_value": 1.0,
+        "expected_max_sr_null": 0.4046,
+        "mean_realized_R": -0.1245,
+        "total_funding_accrued_usd": 0.04
+      },
+      "summary_verdict": "RESULTADO NO CONCLUYENTE O SIN VENTAJA SIGNIFICATIVA TRAS COSTOS."
+    },
+    {
+      "split_id": 1,
+      "test_blocks": [
+        0,
+        2
+      ],
+      "train_rows": 22176,
+      "test_rows": 12000,
+      "purged_rows": 1728,
+      "embargoed_rows": 96,
+      "test_start": "2026-09-18T10:00:00+00:00",
+      "test_end": "2026-10-19T15:00:00+00:00",
+      "trades_executed": 18,
+      "total_net_pnl_usd": -138.05,
+      "final_capital_usd": 9861.95,
+      "effective_sample_info": {
+        "total_episodes": 18,
+        "effective_independent_episodes": 18.0,
+        "mean_uniqueness": 1.0,
+        "time_blocks": 2,
+        "conclusive_status": "NO_CONCLUYENTE (n_efectivo < 30 o bloques < 6)"
+      },
+      "calibration_metrics": {
+        "expected_calibration_error_ece": 0.5167,
+        "p10_p90_coverage_pct": 16.67
+      },
+      "trading_metrics": {
+        "cagr_pct": -15.56,
+        "max_drawdown_pct": 0.44,
+        "profit_factor": 0.481,
+        "sortino_ratio": -2.423,
+        "win_rate_pct": 33.33,
+        "mean_pnl_usd": -7.67,
+        "final_capital_usd": 9861.95,
+        "annualized_sharpe": -4.7341,
+        "deflated_sharpe_ratio": 0.0,
+        "probabilistic_sharpe_zero": 0.0391,
+        "deflated_p_value": 1.0,
+        "expected_max_sr_null": 0.3057,
+        "mean_realized_R": -0.0767,
+        "total_funding_accrued_usd": 0.87
+      },
+      "summary_verdict": "RESULTADO NO CONCLUYENTE O SIN VENTAJA SIGNIFICATIVA TRAS COSTOS."
+    },
+    {
+      "split_id": 2,
+      "test_blocks": [
+        0,
+        3
+      ],
+      "train_rows": 22176,
+      "test_rows": 12000,
+      "purged_rows": 1728,
+      "embargoed_rows": 96,
+      "test_start": "2026-09-18T10:00:00+00:00",
+      "test_end": "2026-10-30T01:00:00+00:00",
+      "trades_executed": 15,
+      "total_net_pnl_usd": -167.23,
+      "final_capital_usd": 9832.77,
+      "effective_sample_info": {
+        "total_episodes": 15,
+        "effective_independent_episodes": 15.0,
+        "mean_uniqueness": 1.0,
+        "time_blocks": 2,
+        "conclusive_status": "NO_CONCLUYENTE (n_efectivo < 30 o bloques < 6)"
+      },
+      "calibration_metrics": {
+        "expected_calibration_error_ece": 0.65,
+        "p10_p90_coverage_pct": 20.0
+      },
+      "trading_metrics": {
+        "cagr_pct": -15.33,
+        "max_drawdown_pct": 0.74,
+        "profit_factor": 0.295,
+        "sortino_ratio": -2.552,
+        "win_rate_pct": 20.0,
+        "mean_pnl_usd": -11.15,
+        "final_capital_usd": 9832.77,
+        "annualized_sharpe": -5.0367,
+        "deflated_sharpe_ratio": 0.0,
+        "probabilistic_sharpe_zero": 0.0082,
+        "deflated_p_value": 1.0,
+        "expected_max_sr_null": 0.2645,
+        "mean_realized_R": -0.1115,
+        "total_funding_accrued_usd": -0.28
+      },
+      "summary_verdict": "RESULTADO NO CONCLUYENTE O SIN VENTAJA SIGNIFICATIVA TRAS COSTOS."
+    },
+    {
+      "split_id": 3,
+      "test_blocks": [
+        0,
+        4
+      ],
+      "train_rows": 22176,
+      "test_rows": 12000,
+      "purged_rows": 1728,
+      "embargoed_rows": 96,
+      "test_start": "2026-09-18T10:00:00+00:00",
+      "test_end": "2026-11-09T11:00:00+00:00",
+      "trades_executed": 18,
+      "total_net_pnl_usd": -135.62,
+      "final_capital_usd": 9864.38,
+      "effective_sample_info": {
+        "total_episodes": 18,
+        "effective_independent_episodes": 18.0,
+        "mean_uniqueness": 1.0,
+        "time_blocks": 2,
+        "conclusive_status": "NO_CONCLUYENTE (n_efectivo < 30 o bloques < 6)"
+      },
+      "calibration_metrics": {
+        "expected_calibration_error_ece": 0.4611,
+        "p10_p90_coverage_pct": 27.78
+      },
+      "trading_metrics": {
+        "cagr_pct": -9.31,
+        "max_drawdown_pct": 0.42,
+        "profit_factor": 0.459,
+        "sortino_ratio": -1.386,
+        "win_rate_pct": 38.89,
+        "mean_pnl_usd": -7.53,
+        "final_capital_usd": 9864.38,
+        "annualized_sharpe": -3.6075,
+        "deflated_sharpe_ratio": 0.0,
+        "probabilistic_sharpe_zero": 0.0354,
+        "deflated_p_value": 1.0,
+        "expected_max_sr_null": 0.2441,
+        "mean_realized_R": -0.0753,
+        "total_funding_accrued_usd": 0.21
+      },
+      "summary_verdict": "RESULTADO NO CONCLUYENTE O SIN VENTAJA SIGNIFICATIVA TRAS COSTOS."
+    },
+    {
+      "split_id": 4,
+      "test_blocks": [
+        0,
+        5
+      ],
+      "train_rows": 22800,
+      "test_rows": 12000,
+      "purged_rows": 1152,
+      "embargoed_rows": 48,
+      "test_start": "2026-09-18T10:00:00+00:00",
+      "test_end": "2026-11-19T21:00:00+00:00",
+      "trades_executed": 15,
+      "total_net_pnl_usd": -205.36,
+      "final_capital_usd": 9794.64,
+      "effective_sample_info": {
+        "total_episodes": 15,
+        "effective_independent_episodes": 15.0,
+        "mean_uniqueness": 1.0,
+        "time_blocks": 2,
+        "conclusive_status": "NO_CONCLUYENTE (n_efectivo < 30 o bloques < 6)"
+      },
+      "calibration_metrics": {
+        "expected_calibration_error_ece": 0.7167,
+        "p10_p90_coverage_pct": 13.33
+      },
+      "trading_metrics": {
+        "cagr_pct": -12.24,
+        "max_drawdown_pct": 1.12,
+        "profit_factor": 0.244,
+        "sortino_ratio": -2.164,
+        "win_rate_pct": 13.33,
+        "mean_pnl_usd": -13.69,
+        "final_capital_usd": 9794.64,
+        "annualized_sharpe": -4.567,
+        "deflated_sharpe_ratio": 0.0,
+        "probabilistic_sharpe_zero": 0.0023,
+        "deflated_p_value": 1.0,
+        "expected_max_sr_null": 0.2062,
+        "mean_realized_R": -0.1369,
+        "total_funding_accrued_usd": 0.54
+      },
+      "summary_verdict": "RESULTADO NO CONCLUYENTE O SIN VENTAJA SIGNIFICATIVA TRAS COSTOS."
+    },
+    {
+      "split_id": 5,
+      "test_blocks": [
+        1,
+        2
+      ],
+      "train_rows": 22800,
+      "test_rows": 12000,
+      "purged_rows": 1152,
+      "embargoed_rows": 48,
+      "test_start": "2026-09-28T20:00:00+00:00",
+      "test_end": "2026-10-19T15:00:00+00:00",
+      "trades_executed": 12,
+      "total_net_pnl_usd": -80.77,
+      "final_capital_usd": 9919.23,
+      "effective_sample_info": {
+        "total_episodes": 12,
+        "effective_independent_episodes": 12.0,
+        "mean_uniqueness": 1.0,
+        "time_blocks": 2,
+        "conclusive_status": "NO_CONCLUYENTE (n_efectivo < 30 o bloques < 6)"
+      },
+      "calibration_metrics": {
+        "expected_calibration_error_ece": 0.5167,
+        "p10_p90_coverage_pct": 50.0
+      },
+      "trading_metrics": {
+        "cagr_pct": -13.15,
+        "max_drawdown_pct": 0.64,
+        "profit_factor": 0.274,
+        "sortino_ratio": -6.919,
+        "win_rate_pct": 33.33,
+        "mean_pnl_usd": -6.73,
+        "final_capital_usd": 9919.23,
+        "annualized_sharpe": -6.6142,
+        "deflated_sharpe_ratio": 0.0,
+        "probabilistic_sharpe_zero": 0.0047,
+        "deflated_p_value": 1.0,
+        "expected_max_sr_null": 0.2602,
+        "mean_realized_R": -0.0673,
+        "total_funding_accrued_usd": 0.88
+      },
+      "summary_verdict": "RESULTADO NO CONCLUYENTE O SIN VENTAJA SIGNIFICATIVA TRAS COSTOS."
+    },
+    {
+      "split_id": 6,
+      "test_blocks": [
+        1,
+        3
+      ],
+      "train_rows": 21600,
+      "test_rows": 12000,
+      "purged_rows": 2304,
+      "embargoed_rows": 96,
+      "test_start": "2026-09-28T20:00:00+00:00",
+      "test_end": "2026-10-30T01:00:00+00:00",
+      "trades_executed": 12,
+      "total_net_pnl_usd": -121.05,
+      "final_capital_usd": 9878.95,
+      "effective_sample_info": {
+        "total_episodes": 12,
+        "effective_independent_episodes": 12.0,
+        "mean_uniqueness": 1.0,
+        "time_blocks": 2,
+        "conclusive_status": "NO_CONCLUYENTE (n_efectivo < 30 o bloques < 6)"
+      },
+      "calibration_metrics": {
+        "expected_calibration_error_ece": 0.6833,
+        "p10_p90_coverage_pct": 50.0
+      },
+      "trading_metrics": {
+        "cagr_pct": -14.68,
+        "max_drawdown_pct": 0.98,
+        "profit_factor": 0.049,
+        "sortino_ratio": -7.362,
+        "win_rate_pct": 16.67,
+        "mean_pnl_usd": -10.09,
+        "final_capital_usd": 9878.95,
+        "annualized_sharpe": -7.2363,
+        "deflated_sharpe_ratio": 0.0,
+        "probabilistic_sharpe_zero": 0.0001,
+        "deflated_p_value": 1.0,
+        "expected_max_sr_null": 0.2254,
+        "mean_realized_R": -0.1009,
+        "total_funding_accrued_usd": 0.06
+      },
+      "summary_verdict": "RESULTADO NO CONCLUYENTE O SIN VENTAJA SIGNIFICATIVA TRAS COSTOS."
+    },
+    {
+      "split_id": 7,
+      "test_blocks": [
+        1,
+        4
+      ],
+      "train_rows": 21600,
+      "test_rows": 12000,
+      "purged_rows": 2304,
+      "embargoed_rows": 96,
+      "test_start": "2026-09-28T20:00:00+00:00",
+      "test_end": "2026-11-09T11:00:00+00:00",
+      "trades_executed": 15,
+      "total_net_pnl_usd": -91.52,
+      "final_capital_usd": 9908.48,
+      "effective_sample_info": {
+        "total_episodes": 15,
+        "effective_independent_episodes": 15.0,
+        "mean_uniqueness": 1.0,
+        "time_blocks": 2,
+        "conclusive_status": "NO_CONCLUYENTE (n_efectivo < 30 o bloques < 6)"
+      },
+      "calibration_metrics": {
+        "expected_calibration_error_ece": 0.3833,
+        "p10_p90_coverage_pct": 53.33
+      },
+      "trading_metrics": {
+        "cagr_pct": -7.68,
+        "max_drawdown_pct": 0.69,
+        "profit_factor": 0.375,
+        "sortino_ratio": -3.898,
+        "win_rate_pct": 46.67,
+        "mean_pnl_usd": -6.1,
+        "final_capital_usd": 9908.48,
+        "annualized_sharpe": -5.0018,
+        "deflated_sharpe_ratio": 0.0,
+        "probabilistic_sharpe_zero": 0.0029,
+        "deflated_p_value": 1.0,
+        "expected_max_sr_null": 0.184,
+        "mean_realized_R": -0.061,
+        "total_funding_accrued_usd": 0.54
+      },
+      "summary_verdict": "RESULTADO NO CONCLUYENTE O SIN VENTAJA SIGNIFICATIVA TRAS COSTOS."
+    },
+    {
+      "split_id": 8,
+      "test_blocks": [
+        1,
+        5
+      ],
+      "train_rows": 22224,
+      "test_rows": 12000,
+      "purged_rows": 1728,
+      "embargoed_rows": 48,
+      "test_start": "2026-09-28T20:00:00+00:00",
+      "test_end": "2026-11-19T21:00:00+00:00",
+      "trades_executed": 12,
+      "total_net_pnl_usd": -187.52,
+      "final_capital_usd": 9812.48,
+      "effective_sample_info": {
+        "total_episodes": 12,
+        "effective_independent_episodes": 12.0,
+        "mean_uniqueness": 1.0,
+        "time_blocks": 2,
+        "conclusive_status": "NO_CONCLUYENTE (n_efectivo < 30 o bloques < 6)"
+      },
+      "calibration_metrics": {
+        "expected_calibration_error_ece": 0.6833,
+        "p10_p90_coverage_pct": 25.0
+      },
+      "trading_metrics": {
+        "cagr_pct": -13.15,
+        "max_drawdown_pct": 1.65,
+        "profit_factor": 0.032,
+        "sortino_ratio": -3.468,
+        "win_rate_pct": 16.67,
+        "mean_pnl_usd": -15.63,
+        "final_capital_usd": 9812.48,
+        "annualized_sharpe": -5.6307,
+        "deflated_sharpe_ratio": 0.0,
+        "probabilistic_sharpe_zero": 0.0,
+        "deflated_p_value": 1.0,
+        "expected_max_sr_null": 0.1784,
+        "mean_realized_R": -0.1563,
+        "total_funding_accrued_usd": 0.91
+      },
+      "summary_verdict": "RESULTADO NO CONCLUYENTE O SIN VENTAJA SIGNIFICATIVA TRAS COSTOS."
+    },
+    {
+      "split_id": 9,
+      "test_blocks": [
+        2,
+        3
+      ],
+      "train_rows": 22800,
+      "test_rows": 12000,
+      "purged_rows": 1152,
+      "embargoed_rows": 48,
+      "test_start": "2026-10-09T06:00:00+00:00",
+      "test_end": "2026-10-30T01:00:00+00:00",
+      "trades_executed": 12,
+      "total_net_pnl_usd": -66.05,
+      "final_capital_usd": 9933.95,
+      "effective_sample_info": {
+        "total_episodes": 12,
+        "effective_independent_episodes": 12.0,
+        "mean_uniqueness": 1.0,
+        "time_blocks": 2,
+        "conclusive_status": "NO_CONCLUYENTE (n_efectivo < 30 o bloques < 6)"
+      },
+      "calibration_metrics": {
+        "expected_calibration_error_ece": 0.6,
+        "p10_p90_coverage_pct": 58.33
+      },
+      "trading_metrics": {
+        "cagr_pct": -12.57,
+        "max_drawdown_pct": 0.65,
+        "profit_factor": 0.361,
+        "sortino_ratio": -3.583,
+        "win_rate_pct": 25.0,
+        "mean_pnl_usd": -5.5,
+        "final_capital_usd": 9933.95,
+        "annualized_sharpe": -6.3842,
+        "deflated_sharpe_ratio": 0.0,
+        "probabilistic_sharpe_zero": 0.0068,
+        "deflated_p_value": 1.0,
+        "expected_max_sr_null": 0.2811,
+        "mean_realized_R": -0.055,
+        "total_funding_accrued_usd": 0.75
+      },
+      "summary_verdict": "RESULTADO NO CONCLUYENTE O SIN VENTAJA SIGNIFICATIVA TRAS COSTOS."
+    },
+    {
+      "split_id": 10,
+      "test_blocks": [
+        2,
+        4
+      ],
+      "train_rows": 21600,
+      "test_rows": 12000,
+      "purged_rows": 2304,
+      "embargoed_rows": 96,
+      "test_start": "2026-10-09T06:00:00+00:00",
+      "test_end": "2026-11-09T11:00:00+00:00",
+      "trades_executed": 18,
+      "total_net_pnl_usd": -55.12,
+      "final_capital_usd": 9944.88,
+      "effective_sample_info": {
+        "total_episodes": 18,
+        "effective_independent_episodes": 18.0,
+        "mean_uniqueness": 1.0,
+        "time_blocks": 2,
+        "conclusive_status": "NO_CONCLUYENTE (n_efectivo < 30 o bloques < 6)"
+      },
+      "calibration_metrics": {
+        "expected_calibration_error_ece": 0.4056,
+        "p10_p90_coverage_pct": 61.11
+      },
+      "trading_metrics": {
+        "cagr_pct": -6.11,
+        "max_drawdown_pct": 0.54,
+        "profit_factor": 0.61,
+        "sortino_ratio": -2.822,
+        "win_rate_pct": 44.44,
+        "mean_pnl_usd": -3.06,
+        "final_capital_usd": 9944.88,
+        "annualized_sharpe": -4.666,
+        "deflated_sharpe_ratio": 0.0001,
+        "probabilistic_sharpe_zero": 0.0253,
+        "deflated_p_value": 0.9999,
+        "expected_max_sr_null": 0.2108,
+        "mean_realized_R": -0.0306,
+        "total_funding_accrued_usd": 0.94
+      },
+      "summary_verdict": "RESULTADO NO CONCLUYENTE O SIN VENTAJA SIGNIFICATIVA TRAS COSTOS."
+    },
+    {
+      "split_id": 11,
+      "test_blocks": [
+        2,
+        5
+      ],
+      "train_rows": 22224,
+      "test_rows": 12000,
+      "purged_rows": 1728,
+      "embargoed_rows": 48,
+      "test_start": "2026-10-09T06:00:00+00:00",
+      "test_end": "2026-11-19T21:00:00+00:00",
+      "trades_executed": 15,
+      "total_net_pnl_usd": -151.13,
+      "final_capital_usd": 9848.87,
+      "effective_sample_info": {
+        "total_episodes": 15,
+        "effective_independent_episodes": 15.0,
+        "mean_uniqueness": 1.0,
+        "time_blocks": 2,
+        "conclusive_status": "NO_CONCLUYENTE (n_efectivo < 30 o bloques < 6)"
+      },
+      "calibration_metrics": {
+        "expected_calibration_error_ece": 0.65,
+        "p10_p90_coverage_pct": 40.0
+      },
+      "trading_metrics": {
+        "cagr_pct": -13.28,
+        "max_drawdown_pct": 1.5,
+        "profit_factor": 0.198,
+        "sortino_ratio": -2.831,
+        "win_rate_pct": 20.0,
+        "mean_pnl_usd": -10.08,
+        "final_capital_usd": 9848.87,
+        "annualized_sharpe": -5.5281,
+        "deflated_sharpe_ratio": 0.0,
+        "probabilistic_sharpe_zero": 0.0003,
+        "deflated_p_value": 1.0,
+        "expected_max_sr_null": 0.207,
+        "mean_realized_R": -0.1008,
+        "total_funding_accrued_usd": 1.3
+      },
+      "summary_verdict": "RESULTADO NO CONCLUYENTE O SIN VENTAJA SIGNIFICATIVA TRAS COSTOS."
+    },
+    {
+      "split_id": 12,
+      "test_blocks": [
+        3,
+        4
+      ],
+      "train_rows": 22800,
+      "test_rows": 12000,
+      "purged_rows": 1152,
+      "embargoed_rows": 48,
+      "test_start": "2026-10-19T16:00:00+00:00",
+      "test_end": "2026-11-09T11:00:00+00:00",
+      "trades_executed": 12,
+      "total_net_pnl_usd": -62.01,
+      "final_capital_usd": 9937.99,
+      "effective_sample_info": {
+        "total_episodes": 12,
+        "effective_independent_episodes": 12.0,
+        "mean_uniqueness": 1.0,
+        "time_blocks": 2,
+        "conclusive_status": "NO_CONCLUYENTE (n_efectivo < 30 o bloques < 6)"
+      },
+      "calibration_metrics": {
+        "expected_calibration_error_ece": 0.5167,
+        "p10_p90_coverage_pct": 58.33
+      },
+      "trading_metrics": {
+        "cagr_pct": -10.25,
+        "max_drawdown_pct": 0.76,
+        "profit_factor": 0.379,
+        "sortino_ratio": -5.028,
+        "win_rate_pct": 33.33,
+        "mean_pnl_usd": -5.17,
+        "final_capital_usd": 9937.99,
+        "annualized_sharpe": -5.3887,
+        "deflated_sharpe_ratio": 0.0004,
+        "probabilistic_sharpe_zero": 0.0398,
+        "deflated_p_value": 0.9996,
+        "expected_max_sr_null": 0.2602,
+        "mean_realized_R": -0.0517,
+        "total_funding_accrued_usd": -0.72
+      },
+      "summary_verdict": "RESULTADO NO CONCLUYENTE O SIN VENTAJA SIGNIFICATIVA TRAS COSTOS."
+    },
+    {
+      "split_id": 13,
+      "test_blocks": [
+        3,
+        5
+      ],
+      "train_rows": 22224,
+      "test_rows": 12000,
+      "purged_rows": 1728,
+      "embargoed_rows": 48,
+      "test_start": "2026-10-19T16:00:00+00:00",
+      "test_end": "2026-11-19T21:00:00+00:00",
+      "trades_executed": 12,
+      "total_net_pnl_usd": -147.76,
+      "final_capital_usd": 9852.24,
+      "effective_sample_info": {
+        "total_episodes": 12,
+        "effective_independent_episodes": 12.0,
+        "mean_uniqueness": 1.0,
+        "time_blocks": 2,
+        "conclusive_status": "NO_CONCLUYENTE (n_efectivo < 30 o bloques < 6)"
+      },
+      "calibration_metrics": {
+        "expected_calibration_error_ece": 0.7667,
+        "p10_p90_coverage_pct": 33.33
+      },
+      "trading_metrics": {
+        "cagr_pct": -17.64,
+        "max_drawdown_pct": 1.62,
+        "profit_factor": 0.142,
+        "sortino_ratio": -4.5,
+        "win_rate_pct": 8.33,
+        "mean_pnl_usd": -12.31,
+        "final_capital_usd": 9852.24,
+        "annualized_sharpe": -6.065,
+        "deflated_sharpe_ratio": 0.0,
+        "probabilistic_sharpe_zero": 0.0032,
+        "deflated_p_value": 1.0,
+        "expected_max_sr_null": 0.2345,
+        "mean_realized_R": -0.1231,
+        "total_funding_accrued_usd": 0.21
+      },
+      "summary_verdict": "RESULTADO NO CONCLUYENTE O SIN VENTAJA SIGNIFICATIVA TRAS COSTOS."
+    },
+    {
+      "split_id": 14,
+      "test_blocks": [
+        4,
+        5
+      ],
+      "train_rows": 23424,
+      "test_rows": 12000,
+      "purged_rows": 576,
+      "embargoed_rows": 0,
+      "test_start": "2026-10-30T02:00:00+00:00",
+      "test_end": "2026-11-19T21:00:00+00:00",
+      "trades_executed": 12,
+      "total_net_pnl_usd": -117.12,
+      "final_capital_usd": 9882.88,
+      "effective_sample_info": {
+        "total_episodes": 12,
+        "effective_independent_episodes": 12.0,
+        "mean_uniqueness": 1.0,
+        "time_blocks": 2,
+        "conclusive_status": "NO_CONCLUYENTE (n_efectivo < 30 o bloques < 6)"
+      },
+      "calibration_metrics": {
+        "expected_calibration_error_ece": 0.5167,
+        "p10_p90_coverage_pct": 33.33
+      },
+      "trading_metrics": {
+        "cagr_pct": -21.25,
+        "max_drawdown_pct": 1.27,
+        "profit_factor": 0.277,
+        "sortino_ratio": -4.738,
+        "win_rate_pct": 33.33,
+        "mean_pnl_usd": -9.76,
+        "final_capital_usd": 9882.88,
+        "annualized_sharpe": -6.549,
+        "deflated_sharpe_ratio": 0.0,
+        "probabilistic_sharpe_zero": 0.0064,
+        "deflated_p_value": 1.0,
+        "expected_max_sr_null": 0.2811,
+        "mean_realized_R": -0.0976,
+        "total_funding_accrued_usd": 0.37
+      },
+      "summary_verdict": "RESULTADO NO CONCLUYENTE O SIN VENTAJA SIGNIFICATIVA TRAS COSTOS."
+    }
+  ],
+  "signal_generation": "heuristic_trend_momentum_breakout",
+  "trained_specialists_evaluated": false,
+  "overlapping_test_folds": true,
+  "aggregate_metrics_interpretation": "Descriptive; CPCV test folds share observations and are not independent."
+}

@@ -1,0 +1,20 @@
+# Entornos y cachés de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Datos pesados y artefactos de experimentos (> 100 MB en GitHub)
+data/
+experiments/
+
+# Archivos temporales y logs locales
+.playwright-mcp/
+*.tmp
+*.log
+.DS_Store
+Thumbs.db

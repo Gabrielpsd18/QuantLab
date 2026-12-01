@@ -1,0 +1,59 @@
+# QuantLab ML — Informe del motor de representación del mercado (Fase 3)
+
+> Evaluación de la compresión temporal (autoencoder CNN1D/TCN), generalización entre activos y prueba de fuga de identidad.
+
+## 1. Parámetros del modelo y espacio latente
+
+- **Longitud de la ventana temporal:** 30 velas diarias
+- **Horizontes asociados:** 7d
+- **Historial mínimo requerido:** 230 días
+- **Variables de entrada normalizadas:** 47
+- **Dimensión de la representación latente ($z_t$):** 32
+- **Activos reservados (manifiesto v2):** AVAXUSDT, NEARUSDT, ETCUSDT, NEOUSDT, BTCUSDT
+- **Ventanas de entrenamiento:** 32,868
+- **Ventanas de validación:** 8,376
+- **Ventanas de prueba temporal:** 8,110
+- **Ventanas de activos no vistos (reserva):** 11,043
+
+---
+
+## 2. Métricas de reconstrucción (pérdida Smooth L1)
+
+| Conjunto | Ventanas | Error de reconstrucción (pérdida) |
+|---|---|---|
+| **Entrenamiento** | 32,868 | 0.11080 |
+| **Validación temporal** | 8,376 | 0.11307 |
+| **Prueba temporal (OOS)** | 8,110 | Diferida para no consumir el test final |
+| **Reserva (activos nunca vistos)** | 11,043 | Diferida para el protocolo de evaluación |
+
+> [!NOTE]
+> La validación determina el checkpoint. La reserva (AVAXUSDT, NEARUSDT, ETCUSDT, NEOUSDT, BTCUSDT) y la prueba temporal quedan diferidas para el protocolo de evaluación; sus pérdidas no se usan aquí para selección.
+
+---
+
+## 3. Prueba de fuga de identidad del activo
+
+- **Número de activos evaluados:** 25
+- **Precisión de azar teórico:** 4.00%
+- **Exactitud del clasificador en train temporal:** 5.97%
+- **Diagnóstico de fuga:** **MINIMAL (PASSED)**
+
+> [!TIP]
+> La prueba de identidad es diagnóstica; su resultado no demuestra por sí solo generalización a monedas no observadas.
+
+---
+
+## 4. Ejemplos de vecinos más cercanos en el espacio latente
+
+Consulta de referencia: **XRPUSDT** (2024-12-31)
+
+| Activo vecino | Fecha del escenario | Similitud coseno | Distancia |
+|---|---|---|---|
+| **FTTUSDT** | 2021-03-29 | 0.8834 | 0.1166 |
+| **FTTUSDT** | 2021-03-30 | 0.8805 | 0.1195 |
+| **ADAUSDT** | 2019-04-29 | 0.8725 | 0.1275 |
+| **ADAUSDT** | 2019-04-28 | 0.8721 | 0.1279 |
+| **POLYGON_USDT** | 2021-04-04 | 0.8713 | 0.1287 |
+
+---
+*Informe generado automáticamente por el motor de representación de QuantLab ML.*

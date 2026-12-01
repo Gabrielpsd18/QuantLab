@@ -1,0 +1,21 @@
+{
+  "source": "integrated_20261122T171326074713",
+  "eligible": {
+    "trades": 98,
+    "final": 8812.316455182954,
+    "liquidations": 2,
+    "missing_funding": 0,
+    "admission_breaches": 0,
+    "max_margin": 1166.6666666666665,
+    "max_drawdown": 0.1321975031032021
+  },
+  "signal": {
+    "trades": 117,
+    "final": 8725.035349108908,
+    "liquidations": 2,
+    "missing_funding": 0,
+    "admission_breaches": 0,
+    "max_margin": 2816.1005189246025,
+    "max_drawdown": 0.14245923637527735
+  }
+}

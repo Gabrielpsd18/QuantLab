@@ -1,0 +1,59 @@
+# QuantLab ML — Informe del motor de representación del mercado (Fase 3)
+
+> Evaluación de la compresión temporal (autoencoder CNN1D/TCN), generalización entre activos y prueba de fuga de identidad.
+
+## 1. Parámetros del modelo y espacio latente
+
+- **Longitud de la ventana temporal:** 30 velas diarias
+- **Horizontes asociados:** 7d
+- **Historial mínimo requerido:** 230 días
+- **Variables de entrada normalizadas:** 47
+- **Dimensión de la representación latente ($z_t$):** 32
+- **Activos reservados (manifiesto v2):** AVAXUSDT, NEARUSDT, ETCUSDT, NEOUSDT, BTCUSDT
+- **Ventanas de entrenamiento:** 24,556
+- **Ventanas de validación:** 8,312
+- **Ventanas de prueba temporal:** 16,486
+- **Ventanas de activos no vistos (reserva):** 11,043
+
+---
+
+## 2. Métricas de reconstrucción (pérdida Smooth L1)
+
+| Conjunto | Ventanas | Error de reconstrucción (pérdida) |
+|---|---|---|
+| **Entrenamiento** | 24,556 | 0.12408 |
+| **Validación temporal** | 8,312 | 0.11911 |
+| **Prueba temporal (OOS)** | 16,486 | Diferida para no consumir el test final |
+| **Reserva (activos nunca vistos)** | 11,043 | Diferida para el protocolo de evaluación |
+
+> [!NOTE]
+> La validación determina el checkpoint. La reserva (AVAXUSDT, NEARUSDT, ETCUSDT, NEOUSDT, BTCUSDT) y la prueba temporal quedan diferidas para el protocolo de evaluación; sus pérdidas no se usan aquí para selección.
+
+---
+
+## 3. Prueba de fuga de identidad del activo
+
+- **Número de activos evaluados:** 24
+- **Precisión de azar teórico:** 4.17%
+- **Exactitud del clasificador en train temporal:** 10.56%
+- **Diagnóstico de fuga:** **MINIMAL (PASSED)**
+
+> [!TIP]
+> La prueba de identidad es diagnóstica; su resultado no demuestra por sí solo generalización a monedas no observadas.
+
+---
+
+## 4. Ejemplos de vecinos más cercanos en el espacio latente
+
+Consulta de referencia: **XRPUSDT** (2023-12-31)
+
+| Activo vecino | Fecha del escenario | Similitud coseno | Distancia |
+|---|---|---|---|
+| **XLMUSDT** | 2020-11-13 | 0.9540 | 0.0460 |
+| **TRXUSDT** | 2020-07-31 | 0.9521 | 0.0479 |
+| **XLMUSDT** | 2020-11-15 | 0.9506 | 0.0494 |
+| **XLMUSDT** | 2020-11-14 | 0.9499 | 0.0501 |
+| **XLMUSDT** | 2020-11-12 | 0.9498 | 0.0502 |
+
+---
+*Informe generado automáticamente por el motor de representación de QuantLab ML.*

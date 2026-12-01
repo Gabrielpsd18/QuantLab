@@ -1,0 +1,344 @@
+{
+  "evaluation_year": 2025,
+  "source_generation": "integrated_20261130T162156162646",
+  "style_portfolio_method": "Mismo pronóstico, capital inicial, costes, funding, límite de tres posiciones y reglas de cartera; para el control individual solo se filtra un estilo.",
+  "style_portfolios": {
+    "orquestador_todos_los_estilos": {
+      "initial_capital_usdt": 10000.0,
+      "final_capital_usdt": 6982.709756126961,
+      "net_pnl_usdt": -3017.290243873039,
+      "return_pct": -30.172902438730386,
+      "max_drawdown_pct": 33.771515172818326,
+      "trades": 98,
+      "win_rate_pct": 43.87755102040816,
+      "profit_factor": 0.34455031601159286
+    },
+    "estilos_individuales": {
+      "tactical": {
+        "initial_capital_usdt": 10000.0,
+        "final_capital_usdt": 8259.830015164378,
+        "net_pnl_usdt": -1740.169984835622,
+        "return_pct": -17.401699848356223,
+        "max_drawdown_pct": 20.877743172596873,
+        "trades": 51,
+        "win_rate_pct": 60.78431372549019,
+        "profit_factor": 0.40756531952806946
+      },
+      "swing_short": {
+        "initial_capital_usdt": 10000.0,
+        "final_capital_usdt": 9444.438151538443,
+        "net_pnl_usdt": -555.561848461557,
+        "return_pct": -5.555618484615565,
+        "max_drawdown_pct": 15.713432890743151,
+        "trades": 87,
+        "win_rate_pct": 43.67816091954023,
+        "profit_factor": 0.8164628048202991
+      },
+      "swing_positional": {
+        "initial_capital_usdt": 10000.0,
+        "final_capital_usdt": 10000.0,
+        "net_pnl_usdt": 0.0,
+        "return_pct": 0.0,
+        "max_drawdown_pct": 0.0,
+        "trades": 0,
+        "win_rate_pct": null,
+        "profit_factor": null
+      },
+      "swing_3d": {
+        "initial_capital_usdt": 10000.0,
+        "final_capital_usdt": 10000.0,
+        "net_pnl_usdt": 0.0,
+        "return_pct": 0.0,
+        "max_drawdown_pct": 0.0,
+        "trades": 0,
+        "win_rate_pct": null,
+        "profit_factor": null
+      },
+      "swing_7d": {
+        "initial_capital_usdt": 10000.0,
+        "final_capital_usdt": 10000.0,
+        "net_pnl_usdt": 0.0,
+        "return_pct": 0.0,
+        "max_drawdown_pct": 0.0,
+        "trades": 0,
+        "win_rate_pct": null,
+        "profit_factor": null
+      }
+    },
+    "best_active_single_style": "swing_short",
+    "orchestrator_minus_best_single_style": {
+      "net_pnl_usdt": -2461.728395411482,
+      "return_pct_points": -24.61728395411482,
+      "max_drawdown_pct_points": 18.058082282075176,
+      "orchestrator_outperformed": false
+    }
+  },
+  "technique_weighted_index": {
+    "weight_formula": "abs(net_R_by_technique) / sum(abs(net_R_by_technique))",
+    "index_formula": "sum(weight * net_R_by_technique)",
+    "weights_use_evaluation_year": true,
+    "styles": {
+      "tactical": {
+        "resolved_episodes": 6138,
+        "absolute_net_R_sum": 694.4525677788157,
+        "weighted_index_R": -176.56253262552087,
+        "techniques": [
+          {
+            "expert_name": "ReversalExpert",
+            "episodes": 316,
+            "net_R": -16.189452084016825,
+            "mean_R": -0.05123244330385071,
+            "hit_rate_pct": 43.9873417721519,
+            "weight_pct": 2.3312538300201364,
+            "weighted_contribution_R": -0.37741722176791703
+          },
+          {
+            "expert_name": "VolatilityExpert",
+            "episodes": 1129,
+            "net_R": -129.02563641962522,
+            "mean_R": -0.11428311463208611,
+            "hit_rate_pct": 40.212577502214344,
+            "weight_pct": 18.57947430913958,
+            "weighted_contribution_R": -23.97228497078811
+          },
+          {
+            "expert_name": "TrendExpert",
+            "episodes": 1095,
+            "net_R": -139.0428287391782,
+            "mean_R": -0.12697975227322209,
+            "hit_rate_pct": 38.81278538812785,
+            "weight_pct": 20.021933129846754,
+            "weighted_contribution_R": -27.839062192005603
+          },
+          {
+            "expert_name": "BreakoutExpert",
+            "episodes": 1659,
+            "net_R": -171.61705454711108,
+            "mean_R": -0.1034460847179693,
+            "hit_rate_pct": 41.53104279686558,
+            "weight_pct": 24.71256677702593,
+            "weighted_contribution_R": -42.41097920571984
+          },
+          {
+            "expert_name": "MomentumExpert",
+            "episodes": 1939,
+            "net_R": -238.5775959888844,
+            "mean_R": -0.12304156574981145,
+            "hit_rate_pct": 38.98916967509025,
+            "weight_pct": 34.3547719539676,
+            "weighted_contribution_R": -81.9627890352394
+          }
+        ]
+      },
+      "swing_short": {
+        "resolved_episodes": 2041,
+        "absolute_net_R_sum": 208.04857289387317,
+        "weighted_index_R": -47.582924414530765,
+        "techniques": [
+          {
+            "expert_name": "ReversalExpert",
+            "episodes": 211,
+            "net_R": 9.340233202704411,
+            "mean_R": 0.04426650806968915,
+            "hit_rate_pct": 41.23222748815166,
+            "weight_pct": 4.489448340253177,
+            "weighted_contribution_R": 0.41932494449458935
+          },
+          {
+            "expert_name": "BreakoutExpert",
+            "episodes": 431,
+            "net_R": -42.93934637484587,
+            "mean_R": -0.09962725376994401,
+            "hit_rate_pct": 36.19489559164733,
+            "weight_pct": 20.639096811661133,
+            "weighted_contribution_R": -8.862293268598945
+          },
+          {
+            "expert_name": "TrendExpert",
+            "episodes": 341,
+            "net_R": -47.29350928928652,
+            "mean_R": -0.13869064307708656,
+            "hit_rate_pct": 35.77712609970675,
+            "weight_pct": 22.73195563490417,
+            "weighted_contribution_R": -10.750739549829895
+          },
+          {
+            "expert_name": "VolatilityExpert",
+            "episodes": 462,
+            "net_R": -50.85612484148845,
+            "mean_R": -0.11007819229759405,
+            "hit_rate_pct": 35.064935064935064,
+            "weight_pct": 24.444351688694578,
+            "weighted_contribution_R": -12.431450011495004
+          },
+          {
+            "expert_name": "MomentumExpert",
+            "episodes": 596,
+            "net_R": -57.61935918554792,
+            "mean_R": -0.0966767771569596,
+            "hit_rate_pct": 36.577181208053695,
+            "weight_pct": 27.69514752448694,
+            "weighted_contribution_R": -15.957766529101514
+          }
+        ]
+      },
+      "swing_positional": {
+        "resolved_episodes": 264,
+        "absolute_net_R_sum": 17.009016560440177,
+        "weighted_index_R": -3.0317232659266087,
+        "techniques": [
+          {
+            "expert_name": "ReversalExpert",
+            "episodes": 26,
+            "net_R": 5.448833234996486,
+            "mean_R": 0.20957050903832639,
+            "hit_rate_pct": 42.30769230769231,
+            "weight_pct": 32.0349693095688,
+            "weighted_contribution_R": 1.7455320545607091
+          },
+          {
+            "expert_name": "TrendExpert",
+            "episodes": 30,
+            "net_R": 1.5656472040274154,
+            "mean_R": 0.05218824013424718,
+            "hit_rate_pct": 46.666666666666664,
+            "weight_pct": 9.204807335356595,
+            "weighted_contribution_R": 0.14411480868212095
+          },
+          {
+            "expert_name": "MomentumExpert",
+            "episodes": 85,
+            "net_R": 0.7863716754785239,
+            "mean_R": 0.009251431476217929,
+            "hit_rate_pct": 41.17647058823529,
+            "weight_pct": 4.623263624232567,
+            "weighted_contribution_R": 0.036356035623666766
+          },
+          {
+            "expert_name": "VolatilityExpert",
+            "episodes": 64,
+            "net_R": -0.02527778254027213,
+            "mean_R": -0.00039496535219175205,
+            "hit_rate_pct": 42.1875,
+            "weight_pct": 0.1486140156924979,
+            "weighted_contribution_R": -3.756632771111552e-05
+          },
+          {
+            "expert_name": "BreakoutExpert",
+            "episodes": 59,
+            "net_R": -9.182886663397483,
+            "mean_R": -0.15564214683724548,
+            "hit_rate_pct": 37.28813559322034,
+            "weight_pct": 53.988345715149556,
+            "weighted_contribution_R": -4.957688598465395
+          }
+        ]
+      },
+      "swing_3d": {
+        "resolved_episodes": 131,
+        "absolute_net_R_sum": 6.746776303488119,
+        "weighted_index_R": -1.2179954981802366,
+        "techniques": [
+          {
+            "expert_name": "ReversalExpert",
+            "episodes": 12,
+            "net_R": 1.4717139160663484,
+            "mean_R": 0.12264282633886237,
+            "hit_rate_pct": 58.333333333333336,
+            "weight_pct": 21.813586961605125,
+            "weighted_contribution_R": 0.32103359490717714
+          },
+          {
+            "expert_name": "TrendExpert",
+            "episodes": 29,
+            "net_R": 0.36689223741951593,
+            "mean_R": 0.012651456462741928,
+            "hit_rate_pct": 48.275862068965516,
+            "weight_pct": 5.438037677784437,
+            "weighted_contribution_R": 0.019951738107739606
+          },
+          {
+            "expert_name": "BreakoutExpert",
+            "episodes": 19,
+            "net_R": -0.8096676418553747,
+            "mean_R": -0.04261408641344077,
+            "hit_rate_pct": 52.63157894736842,
+            "weight_pct": 12.00080757734286,
+            "weighted_contribution_R": -0.09716665571507306
+          },
+          {
+            "expert_name": "VolatilityExpert",
+            "episodes": 28,
+            "net_R": -1.1937771648723414,
+            "mean_R": -0.04263489874544076,
+            "hit_rate_pct": 46.42857142857143,
+            "weight_pct": 17.694038029023616,
+            "weighted_contribution_R": -0.21122738553431203
+          },
+          {
+            "expert_name": "MomentumExpert",
+            "episodes": 43,
+            "net_R": -2.904725343274538,
+            "mean_R": -0.0675517521691753,
+            "hit_rate_pct": 44.18604651162791,
+            "weight_pct": 43.05352975424396,
+            "weighted_contribution_R": -1.2505867899457683
+          }
+        ]
+      },
+      "swing_7d": {
+        "resolved_episodes": 73,
+        "absolute_net_R_sum": 3.4072148911928197,
+        "weighted_index_R": 0.9626808652948037,
+        "techniques": [
+          {
+            "expert_name": "VolatilityExpert",
+            "episodes": 17,
+            "net_R": 1.5180802110303113,
+            "mean_R": 0.0892988359429595,
+            "hit_rate_pct": 70.58823529411765,
+            "weight_pct": 44.55487133947258,
+            "weighted_contribution_R": 0.676378684854549
+          },
+          {
+            "expert_name": "BreakoutExpert",
+            "episodes": 9,
+            "net_R": 0.8386181337205427,
+            "mean_R": 0.09317979263561586,
+            "hit_rate_pct": 66.66666666666666,
+            "weight_pct": 24.613009760207813,
+            "weighted_contribution_R": 0.2064091631035098
+          },
+          {
+            "expert_name": "TrendExpert",
+            "episodes": 7,
+            "net_R": 0.6090636923964078,
+            "mean_R": 0.08700909891377254,
+            "hit_rate_pct": 71.42857142857143,
+            "weight_pct": 17.875705285591273,
+            "weighted_contribution_R": 0.10887443065432204
+          },
+          {
+            "expert_name": "MomentumExpert",
+            "episodes": 32,
+            "net_R": -0.19517655568280728,
+            "mean_R": -0.006099267365087728,
+            "hit_rate_pct": 53.125,
+            "weight_pct": 5.728331259273131,
+            "weighted_contribution_R": -0.011180359649950879
+          },
+          {
+            "expert_name": "ReversalExpert",
+            "episodes": 8,
+            "net_R": -0.24627629836275078,
+            "mean_R": -0.030784537295343847,
+            "hit_rate_pct": 50.0,
+            "weight_pct": 7.228082355455215,
+            "weighted_contribution_R": -0.01780105366762623
+          }
+        ]
+      }
+    }
+  },
+  "technique_index_warning": "El índice solicitado usa los resultados netos del mismo año evaluado para fijar pesos. Es retrospectivo y no debe interpretarse como una estrategia seleccionable antes de 2025."
+}

@@ -1,0 +1,19 @@
+{
+  "version": "v2",
+  "status": "user_approved_for_retraining",
+  "assets": [
+    "AVAXUSDT",
+    "NEARUSDT",
+    "ETCUSDT",
+    "NEOUSDT",
+    "BTCUSDT"
+  ],
+  "selection": {
+    "method": "stratified_by_age_and_historical_quote_volume_proxy",
+    "reference_date": "2022-10-19",
+    "random_seed": 42,
+    "age_and_liquidity_proxy": "historical listing age and median USDT quote volume",
+    "market_cap_data_available": false,
+    "limitations": "This list is approved for the next training run, not retroactively for prior results. Quote volume is a liquidity proxy, not historical market capitalization. Rebuild all downstream models and reports that used the previous holdout."
+  }
+}

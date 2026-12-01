@@ -1,0 +1,192 @@
+{
+  "evaluation_year": 2025,
+  "source_generation": "integrated_20261130T162156162646",
+  "neural_styles": [
+    "tactical",
+    "swing_short",
+    "swing_positional",
+    "swing_3d",
+    "swing_7d"
+  ],
+  "hybrid_styles": {
+    "base": [
+      "tactical",
+      "swing_short",
+      "swing_positional"
+    ],
+    "neural": [
+      "swing_3d",
+      "swing_7d"
+    ],
+    "timeframes": [
+      "1h",
+      "4h",
+      "1d",
+      "3d",
+      "7d"
+    ]
+  },
+  "training_period": "competence 2023, non-reserved assets",
+  "test_period": "reserved assets, 2025",
+  "status": "diagnostic_only",
+  "methodology": "Se entrena y persiste un NeuralGate por cada estilo (1h, 4h, 1d, 3d y 7d), usando etiquetas de competencia anteriores a 2025. Los artefactos se reutilizan si su huella de entrenamiento coincide y se reentrenan al cambiar los datos. La rama neuronal conserva disponibilidad de especialistas y exige P(ganar)>0.5 y E[R]>0, pero omite las puertas de promoción baseline_pass y estabilidad. Se informa tanto la cartera neuronal con los cinco estilos como una híbrida con 1h+4h+1d actuales y 3d+7d neuronales. Todas las carteras usan el mismo simulador, capital, costes, funding y límites.",
+  "neural_diagnostics": {
+    "tactical": {
+      "style": "tactical",
+      "holdout_rows": 6996,
+      "eligible_rows": 80,
+      "participation_pct": 1.1435105774728416,
+      "brier": 0.19516177475452423,
+      "log_loss": 0.5751811265945435,
+      "baseline_pass": true,
+      "scenario_stability_pass": true,
+      "gate_trained_on": "competence 2023; non-reserved assets",
+      "gate_training_status": "reused",
+      "gate_training_rows": 23982,
+      "gate_fingerprint": "b46621198f9be625f88950ec609ac971eefc8024d57b938d02cfb973580470e0",
+      "gate_artifact_path": "/home/gpsd/SISTEMAS_INTELIGENTES/Proyecto final-Matcelino/experiments/v3/neural_gate_comparison/tactical.pt",
+      "test_period": "reserved assets, 2025",
+      "status": "diagnostic_only"
+    },
+    "swing_short": {
+      "style": "swing_short",
+      "holdout_rows": 1511,
+      "eligible_rows": 71,
+      "participation_pct": 4.698874917273329,
+      "brier": 0.23339247703552246,
+      "log_loss": 0.6590248346328735,
+      "baseline_pass": true,
+      "scenario_stability_pass": true,
+      "gate_trained_on": "competence 2023; non-reserved assets",
+      "gate_training_status": "reused",
+      "gate_training_rows": 4836,
+      "gate_fingerprint": "16da6b94bf0b6aff0e55604ac33cf085ef87a7b68e21a9c7a424627fb901fae8",
+      "gate_artifact_path": "/home/gpsd/SISTEMAS_INTELIGENTES/Proyecto final-Matcelino/experiments/v3/neural_gate_comparison/swing_short.pt",
+      "test_period": "reserved assets, 2025",
+      "status": "diagnostic_only"
+    },
+    "swing_positional": {
+      "style": "swing_positional",
+      "holdout_rows": 185,
+      "eligible_rows": 25,
+      "participation_pct": 13.513513513513514,
+      "brier": 0.2524550259113312,
+      "log_loss": 0.6984107494354248,
+      "baseline_pass": false,
+      "scenario_stability_pass": true,
+      "gate_trained_on": "competence 2023; non-reserved assets",
+      "gate_training_status": "reused",
+      "gate_training_rows": 468,
+      "gate_fingerprint": "8d8cb9af3fd2b5ab9b7a60d6f9541c1a26df033904c40f12754aaec932fcca52",
+      "gate_artifact_path": "/home/gpsd/SISTEMAS_INTELIGENTES/Proyecto final-Matcelino/experiments/v3/neural_gate_comparison/swing_positional.pt",
+      "test_period": "reserved assets, 2025",
+      "status": "diagnostic_only"
+    },
+    "swing_3d": {
+      "style": "swing_3d",
+      "holdout_rows": 91,
+      "eligible_rows": 15,
+      "participation_pct": 16.483516483516482,
+      "brier": 0.2510561943054199,
+      "log_loss": 0.6954308152198792,
+      "baseline_pass": false,
+      "scenario_stability_pass": false,
+      "gate_trained_on": "competence 2023; non-reserved assets",
+      "gate_training_status": "reused",
+      "gate_training_rows": 179,
+      "gate_fingerprint": "820e006743ffce53bb2b2c674ea96e93cdfe3192d49f69a7313af8949e90f46b",
+      "gate_artifact_path": "/home/gpsd/SISTEMAS_INTELIGENTES/Proyecto final-Matcelino/experiments/v3/neural_gate_comparison/swing_3d.pt",
+      "test_period": "reserved assets, 2025",
+      "status": "diagnostic_only"
+    },
+    "swing_7d": {
+      "style": "swing_7d",
+      "holdout_rows": 73,
+      "eligible_rows": 1,
+      "participation_pct": 1.36986301369863,
+      "brier": 0.2468225657939911,
+      "log_loss": 0.6863752603530884,
+      "baseline_pass": false,
+      "scenario_stability_pass": false,
+      "gate_trained_on": "competence 2023; non-reserved assets",
+      "gate_training_status": "reused",
+      "gate_training_rows": 173,
+      "gate_fingerprint": "d0c3c7896e1cda1356bf54199b8c82545e74491fcdca0e8e234b2f03a0510733",
+      "gate_artifact_path": "/home/gpsd/SISTEMAS_INTELIGENTES/Proyecto final-Matcelino/experiments/v3/neural_gate_comparison/swing_7d.pt",
+      "test_period": "reserved assets, 2025",
+      "status": "diagnostic_only"
+    }
+  },
+  "portfolio_comparison": {
+    "orquestador_actual_todos_los_estilos": {
+      "initial_capital_usdt": 10000.0,
+      "final_capital_usdt": 6982.709756126961,
+      "net_pnl_usdt": -3017.290243873039,
+      "return_pct": -30.172902438730386,
+      "max_drawdown_pct": 33.771515172818326,
+      "trades": 98,
+      "win_rate_pct": 43.87755102040816,
+      "profit_factor": 0.34455031601159286
+    },
+    "orquestador_actual_solo_3d_7d": {
+      "initial_capital_usdt": 10000.0,
+      "final_capital_usdt": 10000.0,
+      "net_pnl_usdt": 0.0,
+      "return_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "trades": 0,
+      "win_rate_pct": null,
+      "profit_factor": null
+    },
+    "neuronal_solo_3d": {
+      "initial_capital_usdt": 10000.0,
+      "final_capital_usdt": 9821.730364596777,
+      "net_pnl_usdt": -178.26963540322322,
+      "return_pct": -1.7826963540322316,
+      "max_drawdown_pct": 11.804933409748008,
+      "trades": 15,
+      "win_rate_pct": 46.666666666666664,
+      "profit_factor": 0.8888877444360302
+    },
+    "neuronal_solo_7d": {
+      "initial_capital_usdt": 10000.0,
+      "final_capital_usdt": 10058.15954411144,
+      "net_pnl_usdt": 58.15954411144048,
+      "return_pct": 0.581595441114402,
+      "max_drawdown_pct": 0.9725227702278239,
+      "trades": 1,
+      "win_rate_pct": 100.0,
+      "profit_factor": null
+    },
+    "neuronal_3d_7d": {
+      "initial_capital_usdt": 10000.0,
+      "final_capital_usdt": 9878.853100635819,
+      "net_pnl_usdt": -121.14689936418108,
+      "return_pct": -1.2114689936418066,
+      "max_drawdown_pct": 11.29199492317131,
+      "trades": 16,
+      "win_rate_pct": 50.0,
+      "profit_factor": 0.9246478389684757
+    },
+    "neuronal_todos_los_estilos": {
+      "initial_capital_usdt": 10000.0,
+      "final_capital_usdt": 7572.100392132724,
+      "net_pnl_usdt": -2427.8996078672762,
+      "return_pct": -24.278996078672765,
+      "max_drawdown_pct": 31.033339979157315,
+      "trades": 104,
+      "win_rate_pct": 50.0,
+      "profit_factor": 0.5574739120290899
+    },
+    "hibrido_todos_los_estilos_1h_4h_1d_3d_7d": {
+      "initial_capital_usdt": 10000.0,
+      "final_capital_usdt": 7367.919202893922,
+      "net_pnl_usdt": -2632.0807971060776,
+      "return_pct": -26.320807971060777,
+      "max_drawdown_pct": 31.09590292032299,
+      "trades": 102,
+      "win_rate_pct": 45.09803921568628,
+      "profit_factor": 0.5221773188990861
+    }
+  }
+}

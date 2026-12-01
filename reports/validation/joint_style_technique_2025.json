@@ -1,0 +1,262 @@
+{
+  "source_generation": "integrated_20261130T162156162646",
+  "status": "exploratory_holdout_policy_iteration",
+  "styles": [
+    "tactical",
+    "swing_short",
+    "swing_positional",
+    "swing_3d",
+    "swing_7d"
+  ],
+  "techniques": [
+    "BreakoutExpert",
+    "MomentumExpert",
+    "ReversalExpert",
+    "TrendExpert",
+    "VolatilityExpert"
+  ],
+  "target": "Ganancia neta después del costo fijo por operación, normalizada por ATR. El simulador de cartera aplica además el funding observado.",
+  "time_protocol": {
+    "specialist_forecasts": "modelos ajustados con datos anteriores a 2023",
+    "joint_model_training": "2023 a junio de 2024, activos no reservados",
+    "temporal_validation": "julio a septiembre de 2024, activos no reservados",
+    "uncertainty_calibration": "octubre a diciembre de 2024, activos no reservados",
+    "final_holdout": "2025, activos reservados; sus etiquetas no entrenan los pesos, pero la regla de decisión se revisó tras una primera salida diagnóstica de 2025. Resultado exploratorio, no una confirmación con holdout completamente intacto."
+  },
+  "selection_rule": {
+    "minimum_win_probability": 0.5,
+    "risk_aversion": 0.25,
+    "criterion": "P(win)>0.5 and E[net_R]>0; calibrated uncertainty penalizes ranking/edge but does not force abstention by itself",
+    "holdout_independence": "No confirmatoria: regla revisada después de inspeccionar la salida preliminar de 2025; no se usaron etiquetas 2025 para ajustar pesos.",
+    "one_candidate_per_symbol_and_entry_time": true
+  },
+  "training": {
+    "status": "reused",
+    "fingerprint": "435ca65ee4a4f83c0056fba12fd1c30a3c027f6d8a6602fac663bcae1bdfe430",
+    "artifact_path": "/home/gpsd/SISTEMAS_INTELIGENTES/Proyecto final-Matcelino/experiments/v3/joint_style_technique/model.pt",
+    "training_rows": 86396,
+    "validation_rows": 16633,
+    "calibration_rows": 18041,
+    "best_epoch": 4,
+    "return_scale": 0.978830873966217,
+    "uncertainty_multiplier": 1.1211973428726196,
+    "validation_loss": 0.8075540661811829,
+    "sample_counts": {
+      "train": {
+        "candidate_rows": 86396,
+        "unique_events": 45387
+      },
+      "validation": {
+        "candidate_rows": 16633,
+        "unique_events": 8508
+      },
+      "calibration": {
+        "candidate_rows": 18041,
+        "unique_events": 9088
+      },
+      "reserved_test_2025": {
+        "candidate_rows": 17303,
+        "unique_events": 8856
+      }
+    },
+    "expert_categories": [
+      "BreakoutExpert",
+      "MomentumExpert",
+      "ReversalExpert",
+      "TrendExpert",
+      "VolatilityExpert"
+    ],
+    "feature_names": [
+      "market_rsi_14",
+      "market_adx_14",
+      "market_atr_relative",
+      "market_roc_5",
+      "market_volume_relative_20",
+      "market_dist_to_sma_50",
+      "expert_probability",
+      "sign",
+      "style_tactical",
+      "style_swing_short",
+      "style_swing_positional",
+      "style_swing_3d",
+      "style_swing_7d",
+      "expert_BreakoutExpert",
+      "expert_MomentumExpert",
+      "expert_ReversalExpert",
+      "expert_TrendExpert",
+      "expert_VolatilityExpert",
+      "scenario_0",
+      "scenario_1",
+      "scenario_2",
+      "regime_-1",
+      "regime_0",
+      "regime_1",
+      "regime_2"
+    ]
+  },
+  "validation_metrics": {
+    "rows": 16633,
+    "brier": 0.20713419650347423,
+    "log_loss": 0.6040850147443884,
+    "mae_net_R": 0.5803916805999717,
+    "rae_net_R": 0.9982494383135284,
+    "interval_coverage_80_pct": 82.87140022846148
+  },
+  "uncertainty_calibration_metrics": {
+    "rows": 18041,
+    "brier": 0.2202160438694778,
+    "log_loss": 0.6315282910169789,
+    "mae_net_R": 0.6541974307205609,
+    "rae_net_R": 0.991589199171482,
+    "interval_coverage_80_pct": 79.99556565600577
+  },
+  "holdout_metrics": {
+    "rows": 17303,
+    "brier": 0.20877086456346922,
+    "log_loss": 0.6072727812769582,
+    "mae_net_R": 0.6028786278782927,
+    "rae_net_R": 1.0005787227712168,
+    "interval_coverage_80_pct": 81.11888111888112
+  },
+  "holdout_metrics_by_style": {
+    "tactical": {
+      "rows": 13525,
+      "brier": 0.20071822539170053,
+      "log_loss": 0.5902745927982709,
+      "mae_net_R": 0.627508077039035,
+      "rae_net_R": 1.0001128512256008,
+      "interval_coverage_80_pct": 81.28650646950092
+    },
+    "swing_short": {
+      "rows": 3158,
+      "brier": 0.23602227914463322,
+      "log_loss": 0.6649503697958749,
+      "mae_net_R": 0.5292185067026657,
+      "rae_net_R": 1.003122675369103,
+      "interval_coverage_80_pct": 79.76567447751741
+    },
+    "swing_positional": {
+      "rows": 364,
+      "brier": 0.2433900666018154,
+      "log_loss": 0.6797421945225991,
+      "mae_net_R": 0.5029642838285598,
+      "rae_net_R": 0.9974430703232696,
+      "interval_coverage_80_pct": 80.76923076923077
+    },
+    "swing_3d": {
+      "rows": 164,
+      "brier": 0.2482076275734592,
+      "log_loss": 0.6895643447855785,
+      "mae_net_R": 0.3648646497512269,
+      "rae_net_R": 0.9996498187958311,
+      "interval_coverage_80_pct": 90.85365853658537
+    },
+    "swing_7d": {
+      "rows": 92,
+      "brier": 0.2498899827728072,
+      "log_loss": 0.6929248660017145,
+      "mae_net_R": 0.33014467592754554,
+      "rae_net_R": 1.0121140496155818,
+      "interval_coverage_80_pct": 86.95652173913044
+    }
+  },
+  "holdout_decision_diagnostics": {
+    "tactical": {
+      "candidate_rows": 13525,
+      "eligible_rows": 0,
+      "max_probability": 0.4463212490081787,
+      "max_expected_net_R": 0.26713499426841736,
+      "max_risk_adjusted_net_R": -0.18144762516021729
+    },
+    "swing_short": {
+      "candidate_rows": 3158,
+      "eligible_rows": 0,
+      "max_probability": 0.4570588171482086,
+      "max_expected_net_R": 0.08984337002038956,
+      "max_risk_adjusted_net_R": -0.15006545186042786
+    },
+    "swing_positional": {
+      "candidate_rows": 364,
+      "eligible_rows": 0,
+      "max_probability": 0.4884280860424042,
+      "max_expected_net_R": 0.06663669645786285,
+      "max_risk_adjusted_net_R": -0.12986114621162415
+    },
+    "swing_3d": {
+      "candidate_rows": 164,
+      "eligible_rows": 50,
+      "max_probability": 0.525718092918396,
+      "max_expected_net_R": 0.18180063366889954,
+      "max_risk_adjusted_net_R": -0.07019590586423874
+    },
+    "swing_7d": {
+      "candidate_rows": 92,
+      "eligible_rows": 1,
+      "max_probability": 0.5296607613563538,
+      "max_expected_net_R": 0.11916983872652054,
+      "max_risk_adjusted_net_R": -0.090988889336586
+    }
+  },
+  "portfolio_comparison": {
+    "orquestador_actual_1h_4h_1d_3d_7d": {
+      "initial_capital_usdt": 10000.0,
+      "final_capital_usdt": 6982.709756126961,
+      "net_pnl_usdt": -3017.290243873039,
+      "return_pct": -30.172902438730386,
+      "max_drawdown_pct": 33.771515172818326,
+      "trades": 98,
+      "win_rate_pct": 43.87755102040816,
+      "profit_factor": 0.34455031601159286
+    },
+    "selector_conjunto_neuronal_1h_4h_1d_3d_7d": {
+      "initial_capital_usdt": 10000.0,
+      "final_capital_usdt": 10118.346169000346,
+      "net_pnl_usdt": 118.34616900034598,
+      "return_pct": 1.1834616900034511,
+      "max_drawdown_pct": 15.851314908454517,
+      "trades": 22,
+      "win_rate_pct": 50.0,
+      "profit_factor": 1.0588151132230197
+    }
+  },
+  "executed_trades_by_style": [
+    {
+      "style": "swing_3d",
+      "trades": 21
+    },
+    {
+      "style": "swing_7d",
+      "trades": 1
+    }
+  ],
+  "executed_trades_by_technique": [
+    {
+      "style": "swing_3d",
+      "expert_name": "MomentumExpert",
+      "trades": 3
+    },
+    {
+      "style": "swing_3d",
+      "expert_name": "ReversalExpert",
+      "trades": 3
+    },
+    {
+      "style": "swing_3d",
+      "expert_name": "TrendExpert",
+      "trades": 6
+    },
+    {
+      "style": "swing_3d",
+      "expert_name": "VolatilityExpert",
+      "trades": 9
+    },
+    {
+      "style": "swing_7d",
+      "expert_name": "ReversalExpert",
+      "trades": 1
+    }
+  ],
+  "selected_candidates": 23,
+  "portfolio_executed_trades": 22,
+  "uncertainty_interval": "80% calibration interval using 2024 Q4, before holdout"
+}

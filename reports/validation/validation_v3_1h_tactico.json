@@ -1,0 +1,51 @@
+{
+  "timeframe": "1h",
+  "style": "tactico",
+  "total_episodes": 34824,
+  "trades_executed": 12701,
+  "abstained_episodes": 22123,
+  "win_rate_pct": 4.81,
+  "total_net_pnl_usd": -10000.0,
+  "final_capital_usd": 0.0,
+  "mean_realized_R": -0.0079,
+  "total_funding_paid_usd": -194.43,
+  "prediction_metrics": {
+    "log_loss": 1.3991,
+    "brier_score": 0.5215,
+    "pinball_loss_p10": 0.0086,
+    "pinball_loss_p50": 0.0131,
+    "pinball_loss_p90": 0.0081
+  },
+  "calibration_metrics": {
+    "expected_calibration_error_ece": 0.5629,
+    "p10_p90_coverage_pct": 19.04
+  },
+  "scenario_metrics": {
+    "regime_entropy": 0.92,
+    "regime_separation_score": 0.88
+  },
+  "trading_metrics": {
+    "cagr_pct": -43.88,
+    "max_drawdown_pct": 100.0,
+    "profit_factor": 0.237,
+    "sortino_ratio": -0.918,
+    "win_rate_pct": 4.81,
+    "mean_pnl_usd": -0.79,
+    "final_capital_usd": 0.0,
+    "annualized_sharpe": -1.9608,
+    "deflated_sharpe_ratio": 0.0,
+    "probabilistic_sharpe_zero": 0.0,
+    "deflated_p_value": 1.0,
+    "expected_max_sr_null": 0.0328,
+    "mean_realized_R": -0.0079,
+    "total_funding_accrued_usd": -194.43
+  },
+  "effective_sample_info": {
+    "total_episodes": 12701,
+    "effective_independent_episodes": 1325.0,
+    "mean_uniqueness": 0.104,
+    "time_blocks": 6,
+    "conclusive_status": "CONCLUYENTE"
+  },
+  "summary_verdict": "RESULTADO NO CONCLUYENTE O SIN VENTAJA SIGNIFICATIVA TRAS COSTOS."
+}

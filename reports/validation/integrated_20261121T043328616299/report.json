@@ -1,0 +1,201 @@
+{
+  "styles": [
+    {
+      "style": "tactical",
+      "ari": 0.5415022585616136,
+      "level": 0,
+      "holdout": 6996,
+      "coverage": 0.7971698113207547,
+      "brier": 0.19541015623056782,
+      "expert_count": 5
+    },
+    {
+      "style": "swing_short",
+      "ari": 0.4203768256432749,
+      "level": 0,
+      "holdout": 1511,
+      "coverage": 0.8199867637326274,
+      "brier": 0.23243570543910697,
+      "expert_count": 5
+    },
+    {
+      "style": "swing_positional",
+      "ari": 0.5336450476101255,
+      "level": 0,
+      "holdout": 185,
+      "coverage": 0.9027027027027027,
+      "brier": 0.26783023602550793,
+      "expert_count": 5
+    }
+  ],
+  "experts": [
+    {
+      "style": "tactical",
+      "expert": "BreakoutExpert",
+      "train": 28132,
+      "validation": 9040,
+      "assets": 20,
+      "unseen_rows": 9040,
+      "unseen_brier": 0.17792185451158685,
+      "sufficient": true
+    },
+    {
+      "style": "tactical",
+      "expert": "MomentumExpert",
+      "train": 38311,
+      "validation": 10887,
+      "assets": 20,
+      "unseen_rows": 10887,
+      "unseen_brier": 0.18290369011444643,
+      "sufficient": true
+    },
+    {
+      "style": "tactical",
+      "expert": "ReversalExpert",
+      "train": 24980,
+      "validation": 6900,
+      "assets": 20,
+      "unseen_rows": 6900,
+      "unseen_brier": 0.21171024711234115,
+      "sufficient": true
+    },
+    {
+      "style": "tactical",
+      "expert": "TrendExpert",
+      "train": 19374,
+      "validation": 5149,
+      "assets": 20,
+      "unseen_rows": 5149,
+      "unseen_brier": 0.20255186810503928,
+      "sufficient": true
+    },
+    {
+      "style": "tactical",
+      "expert": "VolatilityExpert",
+      "train": 23689,
+      "validation": 4443,
+      "assets": 20,
+      "unseen_rows": 4443,
+      "unseen_brier": 0.20795106371825317,
+      "sufficient": true
+    },
+    {
+      "style": "swing_short",
+      "expert": "BreakoutExpert",
+      "train": 5702,
+      "validation": 1631,
+      "assets": 20,
+      "unseen_rows": 1631,
+      "unseen_brier": 0.22558570960987145,
+      "sufficient": true
+    },
+    {
+      "style": "swing_short",
+      "expert": "MomentumExpert",
+      "train": 9630,
+      "validation": 2286,
+      "assets": 20,
+      "unseen_rows": 2286,
+      "unseen_brier": 0.2251386703819921,
+      "sufficient": true
+    },
+    {
+      "style": "swing_short",
+      "expert": "ReversalExpert",
+      "train": 7066,
+      "validation": 1651,
+      "assets": 20,
+      "unseen_rows": 1651,
+      "unseen_brier": 0.24565517125317005,
+      "sufficient": true
+    },
+    {
+      "style": "swing_short",
+      "expert": "TrendExpert",
+      "train": 5972,
+      "validation": 1310,
+      "assets": 20,
+      "unseen_rows": 1310,
+      "unseen_brier": 0.2411364629725678,
+      "sufficient": true
+    },
+    {
+      "style": "swing_short",
+      "expert": "VolatilityExpert",
+      "train": 9318,
+      "validation": 1980,
+      "assets": 20,
+      "unseen_rows": 1980,
+      "unseen_brier": 0.22935926246760832,
+      "sufficient": true
+    },
+    {
+      "style": "swing_positional",
+      "expert": "BreakoutExpert",
+      "train": 675,
+      "validation": 173,
+      "assets": 19,
+      "unseen_rows": 173,
+      "unseen_brier": 0.27374086773095196,
+      "sufficient": true
+    },
+    {
+      "style": "swing_positional",
+      "expert": "MomentumExpert",
+      "train": 1131,
+      "validation": 286,
+      "assets": 19,
+      "unseen_rows": 286,
+      "unseen_brier": 0.25918136396539426,
+      "sufficient": true
+    },
+    {
+      "style": "swing_positional",
+      "expert": "ReversalExpert",
+      "train": 1081,
+      "validation": 256,
+      "assets": 19,
+      "unseen_rows": 256,
+      "unseen_brier": 0.2728781738804464,
+      "sufficient": true
+    },
+    {
+      "style": "swing_positional",
+      "expert": "TrendExpert",
+      "train": 700,
+      "validation": 141,
+      "assets": 19,
+      "unseen_rows": 141,
+      "unseen_brier": 0.2275687894136504,
+      "sufficient": true
+    },
+    {
+      "style": "swing_positional",
+      "expert": "VolatilityExpert",
+      "train": 806,
+      "validation": 259,
+      "assets": 19,
+      "unseen_rows": 259,
+      "unseen_brier": 0.26328057068141353,
+      "sufficient": true
+    }
+  ],
+  "reasons": [
+    "Menos de 30 operaciones.",
+    "Cobertura P10–P90 inferior al 80 % en al menos un estilo.",
+    "Estabilidad de escenarios insuficiente en al menos un estilo.",
+    "Ventaja neta sin confirmación estadística."
+  ],
+  "metrics": {
+    "cagr_pct": 0.0,
+    "max_drawdown_pct": 0.0,
+    "profit_factor": 0.0,
+    "sortino_ratio": 0.0,
+    "win_rate_pct": 0.0,
+    "mean_pnl_usd": 0.0,
+    "final_capital_usd": 10000.0
+  },
+  "dsr": 0.5,
+  "missing_funding": 0,
+  "trades": 0
+}

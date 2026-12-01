@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "seed": 42,
+  "folds": [2021, 2022, 2023, 2024],
+  "training_limit_per_fit": 12000,
+  "h2_decisions_per_asset_month": 4,
+  "sequence_bars": 4,
+  "bootstrap_draws": 999,
+  "rules": "Reformulacion/v3/17_hipotesis_y_experimentos.md",
+  "universe": "Todos los contratos disponibles salvo los cinco reservados. BTC y ETH son contexto rezagado en H9.",
+  "models": "XGBoost de 48 árboles, profundidad 3 (sensibilidad 5). GRU de 16 unidades (sensibilidad 32), 8 épocas. Mismos cuatro cierres consecutivos por modelo. Sin selección por rendimiento.",
+  "targets": "Dirección de la vela siguiente y rango siguiente dividido por ATR20. H1/H3/H9 usan decisiones de playbook. H7 compara todos los cierres y eventos CUSUM con la misma etiqueta de una vela, incluyendo los extremos al calcular unicidad.",
+  "controls": "Purga de etiquetas al cambio de año. Bloques mensuales pareados para inferencia. H2 compara el mismo conjunto de decisiones con p superior al equilibrio sin costes. H4 empareja por experto, dirección, contrato, mes y tendencia diaria previa. H8 exige dirección acorde al cierre diario respecto a SMA20. H9 excluye ETH y BTC como objetivo.",
+  "decision": "Los resultados en validación son exploratorios. Una comparación sin potencia o evidencia insuficiente conserva el bloqueo de promoción."
+}

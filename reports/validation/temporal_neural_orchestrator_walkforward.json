@@ -1,0 +1,178 @@
+{
+  "summary": {
+    "initial_capital": 10000.0,
+    "final_equity": 29514.14207355355,
+    "net_profit": 19514.14207355355,
+    "total_return_pct": 195.1414207355355,
+    "total_trades": 5888,
+    "win_rate": 0.42866847826086957,
+    "avg_cash_abstention_weight": 0.9265244881903844,
+    "walk_forward_windows": 12,
+    "symbols_with_multiple_combos": 25,
+    "eval_start": "2024-01-01T00:00:00+00:00",
+    "eval_end": "2026-11-20T19:15:00+00:00",
+    "max_drawdown_pct": -26.41431558861737
+  },
+  "by_style": {
+    "swing_3d": {
+      "trades": 140,
+      "win_rate": 0.6214285714285714,
+      "total_pnl": 3129.5785590104915,
+      "avg_notional": 1175.4182180163118
+    },
+    "swing_7d": {
+      "trades": 70,
+      "win_rate": 0.5285714285714286,
+      "total_pnl": -370.0854821036488,
+      "avg_notional": 968.1049643897333
+    },
+    "swing_positional": {
+      "trades": 270,
+      "win_rate": 0.35555555555555557,
+      "total_pnl": 6248.454655931373,
+      "avg_notional": 1092.0931703430217
+    },
+    "swing_short": {
+      "trades": 1993,
+      "win_rate": 0.38133467134972404,
+      "total_pnl": 5534.005667918711,
+      "avg_notional": 1020.6065539565496
+    },
+    "tactical": {
+      "trades": 3415,
+      "win_rate": 0.4521229868228404,
+      "total_pnl": 4972.188672796523,
+      "avg_notional": 1078.9612851998138
+    }
+  },
+  "by_expert": {
+    "BreakoutExpert": {
+      "trades": 1733,
+      "win_rate": 0.4275822273514137,
+      "total_pnl": 1498.1920134499253,
+      "avg_notional": 1073.267443214137
+    },
+    "MomentumExpert": {
+      "trades": 2264,
+      "win_rate": 0.4333038869257951,
+      "total_pnl": 9763.311004088468,
+      "avg_notional": 1145.6850863544385
+    },
+    "ReversalExpert": {
+      "trades": 51,
+      "win_rate": 0.43137254901960786,
+      "total_pnl": 419.52813593605896,
+      "avg_notional": 812.7247808737749
+    },
+    "TrendExpert": {
+      "trades": 587,
+      "win_rate": 0.44804088586030666,
+      "total_pnl": 4088.6383581432137,
+      "avg_notional": 895.0880528466994
+    },
+    "VolatilityExpert": {
+      "trades": 1253,
+      "win_rate": 0.412609736632083,
+      "total_pnl": 3744.472561935782,
+      "avg_notional": 977.84799646674
+    }
+  },
+  "windows": [
+    {
+      "window_id": 0,
+      "train_start": "2022-01-01T00:00:00+00:00",
+      "train_end": "2024-01-01T00:00:00+00:00",
+      "eval_start": "2024-01-01T00:00:00+00:00",
+      "eval_end": "2024-03-31T00:00:00+00:00",
+      "train_episodes": 129509
+    },
+    {
+      "window_id": 1,
+      "train_start": "2022-04-01T00:00:00+00:00",
+      "train_end": "2024-03-31T00:00:00+00:00",
+      "eval_start": "2024-03-31T00:00:00+00:00",
+      "eval_end": "2024-06-29T00:00:00+00:00",
+      "train_episodes": 128427
+    },
+    {
+      "window_id": 2,
+      "train_start": "2022-06-30T00:00:00+00:00",
+      "train_end": "2024-06-29T00:00:00+00:00",
+      "eval_start": "2024-06-29T00:00:00+00:00",
+      "eval_end": "2024-09-27T00:00:00+00:00",
+      "train_episodes": 125445
+    },
+    {
+      "window_id": 3,
+      "train_start": "2022-09-28T00:00:00+00:00",
+      "train_end": "2024-09-27T00:00:00+00:00",
+      "eval_start": "2024-09-27T00:00:00+00:00",
+      "eval_end": "2024-12-26T00:00:00+00:00",
+      "train_episodes": 126390
+    },
+    {
+      "window_id": 4,
+      "train_start": "2022-12-27T00:00:00+00:00",
+      "train_end": "2024-12-26T00:00:00+00:00",
+      "eval_start": "2024-12-26T00:00:00+00:00",
+      "eval_end": "2025-03-26T00:00:00+00:00",
+      "train_episodes": 131565
+    },
+    {
+      "window_id": 5,
+      "train_start": "2023-03-27T00:00:00+00:00",
+      "train_end": "2025-03-26T00:00:00+00:00",
+      "eval_start": "2025-03-26T00:00:00+00:00",
+      "eval_end": "2025-06-24T00:00:00+00:00",
+      "train_episodes": 134380
+    },
+    {
+      "window_id": 6,
+      "train_start": "2023-06-25T00:00:00+00:00",
+      "train_end": "2025-06-24T00:00:00+00:00",
+      "eval_start": "2025-06-24T00:00:00+00:00",
+      "eval_end": "2025-09-22T00:00:00+00:00",
+      "train_episodes": 138373
+    },
+    {
+      "window_id": 7,
+      "train_start": "2023-09-23T00:00:00+00:00",
+      "train_end": "2025-09-22T00:00:00+00:00",
+      "eval_start": "2025-09-22T00:00:00+00:00",
+      "eval_end": "2025-12-21T00:00:00+00:00",
+      "train_episodes": 142254
+    },
+    {
+      "window_id": 8,
+      "train_start": "2023-12-22T00:00:00+00:00",
+      "train_end": "2025-12-21T00:00:00+00:00",
+      "eval_start": "2025-12-21T00:00:00+00:00",
+      "eval_end": "2026-03-21T00:00:00+00:00",
+      "train_episodes": 144069
+    },
+    {
+      "window_id": 9,
+      "train_start": "2024-03-21T00:00:00+00:00",
+      "train_end": "2026-03-21T00:00:00+00:00",
+      "eval_start": "2026-03-21T00:00:00+00:00",
+      "eval_end": "2026-06-19T00:00:00+00:00",
+      "train_episodes": 143950
+    },
+    {
+      "window_id": 10,
+      "train_start": "2024-06-19T00:00:00+00:00",
+      "train_end": "2026-06-19T00:00:00+00:00",
+      "eval_start": "2026-06-19T00:00:00+00:00",
+      "eval_end": "2026-09-17T00:00:00+00:00",
+      "train_episodes": 144476
+    },
+    {
+      "window_id": 11,
+      "train_start": "2024-09-17T00:00:00+00:00",
+      "train_end": "2026-09-17T00:00:00+00:00",
+      "eval_start": "2026-09-17T00:00:00+00:00",
+      "eval_end": "2026-11-20T19:15:00+00:00",
+      "train_episodes": 143422
+    }
+  ]
+}
