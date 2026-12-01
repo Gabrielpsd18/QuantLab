@@ -1599,7 +1599,9 @@ def _render_architecture_diagram():
     components.html(html, height=625, scrolling=False)
 
 
-def _real_style_technique_heatmap(trades: pd.DataFrame, metric_mode: str) -> go.Figure:
+def _real_style_technique_heatmap(
+    trades: pd.DataFrame, metric_mode: str, light_mode: bool = False
+) -> go.Figure:
     """Real Style × Technique performance matrix from walk-forward evaluation trades."""
     style_order = ["tactical", "swing_short", "swing_positional", "swing_3d", "swing_7d"]
     expert_order = ["TrendExpert", "ReversalExpert", "BreakoutExpert", "VolatilityExpert", "MomentumExpert"]
@@ -1629,15 +1631,32 @@ def _real_style_technique_heatmap(trades: pd.DataFrame, metric_mode: str) -> go.
                 z[i][j] = float(n_tr)
                 text[i][j] = f"{n_tr} ops<br>({pnl:+,.0f} USDT)"
 
-    if metric_mode == "PnL neto (USDT)":
-        colorscale = [[0.0, "#b91c1c"], [0.5, "#f3f4f6"], [1.0, "#0f766e"]]
-        zmid = 0.0
-    elif metric_mode == "Tasa de acierto (%)":
-        colorscale = [[0.0, "#b91c1c"], [0.5, "#fef3c7"], [1.0, "#0f766e"]]
-        zmid = 45.0
+    if light_mode:
+        mid_neutral = "#E2E8F0"
+        text_color = "#0F172A"
+        cell_text_color = "#0F172A"
+        if metric_mode == "PnL neto (USDT)":
+            colorscale = [[0.0, "#FCA5A5"], [0.5, mid_neutral], [1.0, "#5EEAD4"]]
+            zmid = 0.0
+        elif metric_mode == "Tasa de acierto (%)":
+            colorscale = [[0.0, "#FCA5A5"], [0.5, "#FDE68A"], [1.0, "#5EEAD4"]]
+            zmid = 45.0
+        else:
+            colorscale = [[0.0, "#E2E8F0"], [1.0, "#93C5FD"]]
+            zmid = None
     else:
-        colorscale = [[0.0, "#f1f5f9"], [1.0, "#1d4ed8"]]
-        zmid = None
+        mid_neutral = "#1E293B"
+        text_color = "#F1F5F9"
+        cell_text_color = "#F8FAFC"
+        if metric_mode == "PnL neto (USDT)":
+            colorscale = [[0.0, "#991B1B"], [0.5, mid_neutral], [1.0, "#0F766E"]]
+            zmid = 0.0
+        elif metric_mode == "Tasa de acierto (%)":
+            colorscale = [[0.0, "#991B1B"], [0.5, "#92400E"], [1.0, "#0F766E"]]
+            zmid = 45.0
+        else:
+            colorscale = [[0.0, "#1E293B"], [1.0, "#4338CA"]]
+            zmid = None
 
     heatmap_kwargs = dict(
         z=z,
@@ -1645,8 +1664,10 @@ def _real_style_technique_heatmap(trades: pd.DataFrame, metric_mode: str) -> go.
         y=style_labels,
         text=text,
         texttemplate="%{text}",
+        textfont={"color": cell_text_color, "size": 11},
         colorscale=colorscale,
         showscale=True,
+        colorbar=dict(tickfont=dict(color=text_color)),
         hovertemplate="%{y} × %{x}<br>%{text}<extra></extra>",
         xgap=4,
         ygap=4,
@@ -1660,9 +1681,9 @@ def _real_style_technique_heatmap(trades: pd.DataFrame, metric_mode: str) -> go.
         margin={"l": 12, "r": 12, "t": 18, "b": 12},
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        xaxis={"side": "top", "title": None},
-        yaxis={"autorange": "reversed", "title": None},
-        font={"size": 11},
+        xaxis={"side": "top", "title": None, "tickfont": {"color": text_color, "size": 12}},
+        yaxis={"autorange": "reversed", "title": None, "tickfont": {"color": text_color, "size": 12}},
+        font={"size": 11, "color": text_color},
     )
     return figure
 
@@ -1716,6 +1737,46 @@ def _inject_about_styles(light_mode: bool) -> None:
         background-color: {bg_page};
         color: {text_main};
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      }}
+      .stApp h1, .stApp h2, .stApp h3, .stApp h4,
+      .stApp p, .stApp li, .stApp label,
+      .stApp [data-testid="stMarkdownContainer"] {{
+        color: {text_main} !important;
+      }}
+      .stApp [data-testid="stCaptionContainer"],
+      .stApp [data-testid="stCaptionContainer"] p,
+      .stApp [data-testid="stMetricLabel"],
+      .stApp [data-testid="stMetricLabel"] p {{
+        color: {text_muted} !important;
+      }}
+      .stApp [data-testid="stMetricValue"] {{
+        color: {text_main} !important;
+      }}
+      .stApp [data-testid="stVerticalBlockBorderWrapper"] {{
+        background-color: {bg_card};
+        border-color: {border_subtle} !important;
+        border-radius: 14px !important;
+      }}
+      .stApp code {{
+        background-color: {'rgba(15,23,42,0.07)' if light_mode else 'rgba(148,163,184,0.16)'};
+        color: {text_main};
+        padding: 2px 6px;
+        border-radius: 6px;
+      }}
+      .stApp [data-baseweb="button-group"] button {{
+        background-color: {bg_card} !important;
+        color: {text_main} !important;
+        border-color: {border_subtle} !important;
+      }}
+      .stApp [data-baseweb="button-group"] button[aria-checked="true"],
+      .stApp [data-baseweb="button-group"] button[aria-pressed="true"] {{
+        background-color: {'#6D28D9' if light_mode else '#7C3AED'} !important;
+        color: #FFFFFF !important;
+        border-color: {'#6D28D9' if light_mode else '#A78BFA'} !important;
+      }}
+      .stApp [data-baseweb="button-group"] button[aria-checked="true"] p,
+      .stApp [data-baseweb="button-group"] button[aria-pressed="true"] p {{
+        color: #FFFFFF !important;
       }}
       .ql-hero {{
         background: {bg_hero};
@@ -2046,8 +2107,9 @@ def about():
     # ── 03 · Especialistas, técnicas y orquestador dinámico (VIOLETA) ──
     st.markdown('<div class="ql-spacer"></div>', unsafe_allow_html=True)
     st.header("03 · Especialistas, técnicas y orquestador dinámico")
+    sec3_accent = "#6D28D9" if light_mode else "#A78BFA"
     _render_section_banner(
-        "03", "#8B5CF6", "rgba(139,92,246,0.14)",
+        "03", sec3_accent, "rgba(139,92,246,0.16)",
         "Presentan: personas 3 y 4",
         "Explorador interactivo de técnicas, desempeño real por combinación y asignación neuronal.",
     )
@@ -2091,7 +2153,7 @@ def about():
             key="about_heatmap_metric",
         )
         st.plotly_chart(
-            _real_style_technique_heatmap(replay_trades, metric_mode),
+            _real_style_technique_heatmap(replay_trades, metric_mode, light_mode=light_mode),
             width="stretch",
             config={"displayModeBar": False},
             alt="Mapa de calor real de rendimiento por estilo y técnica en el replay walk-forward 2024–2026.",
