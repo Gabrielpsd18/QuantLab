@@ -54,6 +54,9 @@ def signal_board(symbol, tf, timestamp):
             st.caption(f"Spread estimado al cierre · {spread.bid_ask_spread_bps.iloc[0]:.2f} pb "
                        "(proxy de rango de 15 min calibrado con bid/ask)")
     path = feature_path(interval)
+    if not path.is_file():
+        st.info(f"No hay indicadores cargados para {interval}; se muestra únicamente el gráfico de precios.")
+        return
     frame = last_observation(str(path), path.stat().st_mtime_ns, symbol, cutoff)
     if frame.empty:
         st.info("No hay una vela de decisión cerrada para este momento.")

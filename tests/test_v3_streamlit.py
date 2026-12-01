@@ -680,6 +680,29 @@ def test_market_window_ends_at_selected_bar(tmp_path, monkeypatch):
     assert windows == [dates[-96:].tolist(), dates[9:105].tolist()]
 
 
+def test_market_keeps_chart_available_when_interval_features_are_missing(tmp_path, monkeypatch):
+    raw = tmp_path/"data/raw/futures"
+    dates_1h = pd.date_range("2025", periods=200, freq="h", tz="UTC")
+    dates_4h = pd.date_range("2025", periods=200, freq="4h", tz="UTC")
+    for interval, dates in (("1h", dates_1h), ("4h", dates_4h)):
+        folder = raw/interval
+        folder.mkdir(parents=True)
+        pd.DataFrame(
+            dict(date=dates, open=1., close=1., low=1., high=1., volume=1.)
+        ).to_parquet(folder/"BTCUSDT.parquet")
+    monkeypatch.setattr(views, "ROOT", tmp_path)
+    monkeypatch.setattr(views.desk, "ROOT", tmp_path)
+    charts = []
+    monkeypatch.setattr(views.visual, "quote_chart", lambda symbol, tf, bars: charts.append(tf))
+
+    app = open_view("market")
+    app.segmented_control[0].set_value("4h").run()
+
+    assert not app.exception
+    assert charts[-1] == "4h"
+    assert any("No hay indicadores cargados para 4h" in item.value for item in app.info)
+
+
 @pytest.mark.parametrize("prefix", ["", "control_"])
 def test_portfolio_pins_generation_and_names_missing_file(tmp_path, monkeypatch, prefix):
     monkeypatch.setattr(views, "OUT", tmp_path)
